@@ -1,0 +1,10 @@
+{
+   "compilerOptions": {
+      "checkJs": true,
+      "target": "ES2022",
+      "module": "ESNext",
+      "moduleResolution": "bundler",
+      "types": ["vite/client"]
+   },
+   "include": ["src"]
+}

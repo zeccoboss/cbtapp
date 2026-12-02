@@ -1,0 +1,25 @@
+.public-layout {
+   min-height: 100dvh;
+   display: flex;
+   flex-direction: column;
+}  
+
+.public-layout__header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 1rem 1.25rem;
+}
+
+.public-layout__nav {
+   display: flex;
+   gap: 1rem;
+}
+
+.public-layout__content {
+   flex: 1;
+}
+
+.public-layout__footer {
+   padding: 1.5rem 1.25rem;
+}

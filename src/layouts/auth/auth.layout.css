@@ -1,0 +1,28 @@
+.auth-layout {
+   min-height: 100dvh;
+   display: grid;
+   grid-template-columns: 1fr;
+}
+
+.auth-layout__intro {
+   display: none;
+}
+
+.auth-layout__content {
+   display: grid;
+   place-items: center;
+   padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 900px) {
+   .auth-layout {
+      grid-template-columns: 1fr 1fr;
+   }
+   
+   .auth-layout__intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+   }
+}

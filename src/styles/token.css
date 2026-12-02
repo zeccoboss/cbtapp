@@ -1,0 +1,157 @@
+/*
+ *
+ * Design tokens: the only place raw colours and sizes are written.
+ * Every other stylesheet uses var(--token) and never a raw value.
+ *
+ * Themes: :root is the light theme. [data-theme="dark"] overrides the colours.
+ * theme-manager.js only sets data-theme on <html>.
+ *
+ * Breakpoints (media queries cannot read variables, so repeat these numbers):
+ *   sm: 640px    lg: 1024px
+ * Write media queries mobile-first, with min-width.
+ */
+
+/* ── Colours: light theme (default) ─────────────────────────── */
+:root {
+	color-scheme: light;
+
+	/* Surfaces */
+	--bg-base: #f3f5f8;
+	--surface-solid: #ffffff;
+
+	/* Glass */
+	--glass-bg: rgba(255, 255, 255, 0.62);
+	--glass-bg-hover: rgba(255, 255, 255, 0.78);
+	--glass-border: rgba(15, 23, 42, 0.08);
+
+	/* Text */
+	--text-1: #0f172a;
+	--text-2: #475569;
+	--text-3: #596579;
+
+	/* Lines and focus */
+	--border: rgba(15, 23, 42, 0.12);
+	--input-border: #7c8799;
+	--focus-ring: #3d5a80;
+
+	/* Accent */
+	--accent: #3d5a80;
+	--accent-hover: #324b6b;
+	--accent-soft: rgba(61, 90, 128, 0.12);
+	--on-accent: #ffffff;
+
+	/* Exam and feedback states */
+	--answered: var(--accent);
+	--on-answered: var(--on-accent);
+	--flagged: #b45309;
+	--on-flagged: #ffffff;
+	--current-ring: #0f172a;
+	--success: #15803d;
+	--on-success: #ffffff;
+	--danger: #b91c1c;
+	--on-danger: #ffffff;
+
+	/* Loading skeleton */
+	--skeleton-base: rgba(15, 23, 42, 0.06);
+	--skeleton-shine: rgba(15, 23, 42, 0.12);
+}
+
+/* ── Colours: dark theme (overrides only) ───────────────────── */
+[data-theme="dark"] {
+	color-scheme: dark;
+
+	--bg-base: #0a0c0f;
+	--surface-solid: #161a20;
+
+	--glass-bg: rgba(255, 255, 255, 0.06);
+	--glass-bg-hover: rgba(255, 255, 255, 0.1);
+	--glass-border: rgba(255, 255, 255, 0.12);
+
+	--text-1: #f1f5f9;
+	--text-2: #cbd5e1;
+	--text-3: #94a3b8;
+
+	--border: rgba(255, 255, 255, 0.14);
+	--input-border: #6b7587;
+	--focus-ring: #8fb0dd;
+
+	--accent: #8fb0dd;
+	--accent-hover: #a8c2e6;
+	--accent-soft: rgba(143, 176, 221, 0.16);
+	--on-accent: #0b0d10;
+
+	--flagged: #fbbf24;
+	--on-flagged: #0b0d10;
+	--current-ring: #f1f5f9;
+	--success: #4ade80;
+	--on-success: #0b0d10;
+	--danger: #f87171;
+	--on-danger: #0b0d10;
+
+	--skeleton-base: rgba(255, 255, 255, 0.06);
+	--skeleton-shine: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Shape, type and layout: the same in both themes ────────── */
+:root {
+	/* Glass blur: lighter on phones, stronger from sm up */
+	--glass-blur: 10px;
+	--glass-saturate: 140%;
+
+	/* Spacing (4px base) */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+
+	/* Radius */
+	--radius-sm: 0.5rem;
+	--radius-md: 0.75rem;
+	--radius-lg: 1rem;
+	--radius-pill: 999px;
+
+	/* Type */
+	--font-sans:
+		"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+		Arial, sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	--fs-xs: 0.75rem;
+	--fs-sm: 0.875rem;
+	--fs-md: 1rem;
+	--fs-lg: 1.125rem;
+	--fs-xl: 1.25rem;
+	--fs-2xl: 1.5rem;
+	--fs-3xl: 2rem;
+	--fs-4xl: 3.5rem;
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-bold: 700;
+	--lh-tight: 1.2;
+	--lh-base: 1.5;
+
+	/* Layout */
+	--header-height: 4rem;
+	--sidebar-width: 16rem;
+	--content-max: 70rem;
+	--touch-target: 2.75rem;
+
+	/* Stacking order */
+	--z-header: 100;
+	--z-drawer: 200;
+	--z-modal: 300;
+	--z-toast: 400;
+
+	/* Motion */
+	--transition: 150ms ease;
+}
+
+@media (min-width: 640px) {
+	:root {
+		--glass-blur: 16px;
+	}
+}

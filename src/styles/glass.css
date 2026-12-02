@@ -1,0 +1,39 @@
+/*
+ *
+ * The shared glass surface. Every glassy element uses these classes, so the
+ * look is tuned in one place (the --glass-* tokens).
+ *
+ * .glass          frosted: translucent with a blur behind it
+ * .glass--solid   opaque, no blur. Use where text must be easy to read for
+ *                 a long time (the exam question card) or where blur is costly
+ * .glass--hover   adds a hover state to a clickable glass surface
+ */
+
+.glass {
+   background: var(--glass-bg);
+   border: 1px solid var(--glass-border);
+   border-radius: var(--radius-lg);
+   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* Browsers without backdrop-filter get an opaque surface instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+   .glass {
+      background: var(--surface-solid);
+   }
+}
+
+.glass--solid {
+   background: var(--surface-solid);
+   -webkit-backdrop-filter: none;
+   backdrop-filter: none;
+}
+
+.glass--hover {
+   transition: background-color var(--transition);
+}
+
+.glass--hover:hover {
+   background: var(--glass-bg-hover);
+}
