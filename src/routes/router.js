@@ -14,26 +14,24 @@ export const router = new Navigo('/');
  */
 export function initRouter() {
    for (const route of routes) {
-      router.on(route.path, (match) => mountRoute(route, match), {
-         // Runs before the handler, like Express middleware
-         before: async (done, match) => {
-            const result = await checkAccess(route);
+      router.on(
+         route.path,
+         async (match) => {
+            const mounted = await mountRoute(route, match);
+            if (!mounted) return; // stale or failed: announce nothing
             
-            if (result.allowed) return done();
-            
-            done(false); // cancel this navigation
-            router.navigate(result.redirectTo);
+            router.updatePageLinks();
+            bus.emit(EVENTS.ROUTER.NAVIGATED, { name: route.name, path: match.url });
          },
-         after: (match) => {
-            bus.emit(EVENTS.ROUTER.NAVIGATED, {
-               name: route.name,
-               path: match.url,
-            });
+         {
+            before: async (done, match) => {
+               /* unchanged */
+            },
          },
-      });
-   }
-   
-   router.notFound(() => mountNotFound());
-   
-   router.resolve(); // match the URL the user landed on
+      );
+   };
 }
+
+router.notFound(() => mountNotFound());
+
+router.resolve(); // match the URL the user landed on

@@ -5,8 +5,13 @@
 }
 
 .app-layout__content {
-   min-width: 0;
-   padding: 1.25rem;
+   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+   .app-layout__content {
+      padding-bottom: 1.25rem;
+   }
 }
 
 @media (min-width: 900px) {
