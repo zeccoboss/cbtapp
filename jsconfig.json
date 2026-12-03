@@ -1,15 +1,15 @@
 {
-   "compilerOptions": {
-      "checkJs": true,
-      "target": "ES2022",
-      "module": "ESNext",
-      "moduleResolution": "bundler",
-      "types": ["vite/client"],
-      "baseUrl": ".",
-      "ignoreDeprecations": "6.0",
-      "paths": {
-         "@src/*": ["src/*"]
-      }
-   },
-   "include": ["src"]
+	"compilerOptions": {
+		"checkJs": true,
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"types": ["vite/client"],
+		"baseUrl": ".",
+		"ignoreDeprecations": "6.0",
+		"paths": {
+			"@src/*": ["src/*"]
+		}
+	},
+	"include": ["src"]
 }
