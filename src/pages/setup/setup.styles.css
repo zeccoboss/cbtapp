@@ -1,0 +1,459 @@
+/**
+ * Exam setup page: exam cards, subject cards, options, sticky start bar.
+ * Location: src/pages/setup/setup.styles.css
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ * Breakpoints: sm 640px, lg 1024px (mobile-first).
+ * Full styling pass comes later; this keeps it usable and on-theme.
+ */
+
+/* ---------- Page frame ---------- */
+
+.setup {
+	--setup-gutter: var(--space-4);
+
+	display: grid;
+	gap: var(--space-6);
+	max-width: var(--content-max);
+	margin-inline: auto;
+	padding: var(--space-6) var(--setup-gutter) 0;
+}
+
+.setup__header {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.setup__header h1 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-bold);
+	line-height: var(--lh-tight);
+	letter-spacing: -0.01em;
+	color: var(--text-1);
+}
+
+.setup__header p {
+	margin: 0;
+	line-height: var(--lh-base);
+	color: var(--text-2);
+}
+
+/* ---------- Groups ---------- */
+
+.setup__body,
+.setup__form {
+	display: grid;
+	gap: var(--space-7);
+}
+
+.setup__group {
+	display: grid;
+	gap: var(--space-4);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.setup__group[hidden] {
+	display: none;
+}
+
+.setup__group-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.setup__label {
+	margin: 0;
+	padding: 0;
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-3);
+}
+
+.setup__hint {
+	margin: 0;
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+}
+
+.setup__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border-radius: var(--radius-pill);
+	color: var(--accent);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	text-decoration: none;
+	transition: background-color var(--transition);
+}
+
+.setup__link:hover {
+	background: var(--glass-bg-hover);
+}
+
+.setup__link:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* Invisible real input covering its card: tap anywhere, keyboard still works. */
+.setup__input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.setup__input:disabled {
+	cursor: not-allowed;
+}
+
+/* ---------- Resume notice ---------- */
+
+.setup__notice {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--accent);
+	background: var(--accent-soft);
+	color: var(--text-1);
+	font-size: var(--fs-sm);
+}
+
+.setup__notice p {
+	flex: 1;
+	margin: 0;
+}
+
+.setup__notice .bi {
+	color: var(--accent);
+}
+
+/* ---------- Exam cards ---------- */
+
+.setup__exams {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+}
+
+.setup__exam {
+	position: relative;
+	display: grid;
+	gap: var(--space-1);
+	padding: var(--space-4);
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	transition: background-color var(--transition), border-color var(--transition);
+}
+
+.setup__exam-name {
+	font-weight: var(--fw-semibold);
+	color: var(--text-1);
+}
+
+.setup__exam-meta {
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+.setup__exam:hover {
+	background: var(--glass-bg-hover);
+}
+
+.setup__exam:has(:checked) {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+
+/* "Coming soon": quieter, and no hover. */
+.setup__exam:has(:disabled) {
+	opacity: 0.55;
+	background: var(--glass-bg);
+}
+
+/* ---------- Subject cards ---------- */
+
+.setup__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.setup__card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	transition: background-color var(--transition), border-color var(--transition);
+}
+
+.setup__card-name {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.setup__card .bi {
+	flex-shrink: 0;
+	font-size: var(--fs-lg);
+	line-height: 1;
+	color: var(--text-3);
+}
+
+.setup__card .bi-check-circle-fill {
+	display: none;
+}
+
+.setup__card:hover {
+	background: var(--glass-bg-hover);
+}
+
+.setup__card:has(:checked) {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+
+.setup__card:has(:checked) .bi-circle {
+	display: none;
+}
+
+.setup__card:has(:checked) .bi-check-circle-fill {
+	display: inline-block;
+	color: var(--accent);
+}
+
+.setup__tag {
+	flex-shrink: 0;
+	padding: 0.125rem var(--space-2);
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border);
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+.setup__exam:has(:focus-visible),
+.setup__card:has(:focus-visible) {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- Practice options ---------- */
+
+.setup__options {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.setup__field {
+	display: grid;
+	gap: var(--space-2);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	color: var(--text-2);
+}
+
+.setup__select {
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--input-border);
+	background: var(--surface-solid);
+	color: var(--text-1);
+	font: inherit;
+}
+
+.setup__select:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- Sticky start bar ---------- */
+
+.setup__bar {
+	position: sticky;
+	bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-inline: calc(var(--setup-gutter) * -1);
+	padding: var(--space-3) var(--setup-gutter);
+	background: var(--glass-bg);
+	border-top: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.setup__bar {
+		background: var(--surface-solid);
+	}
+}
+
+.setup__status {
+	display: grid;
+	gap: var(--space-1);
+	min-width: 0;
+}
+
+.setup__summary,
+.setup__error {
+	margin: 0;
+	font-size: var(--fs-sm);
+}
+
+.setup__summary {
+	font-weight: var(--fw-medium);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-2);
+}
+
+.setup__error {
+	color: var(--danger);
+}
+
+.setup__error:empty {
+	display: none;
+}
+
+/* ---------- Error / empty states ---------- */
+
+.setup__state {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-4);
+	padding-block: var(--space-8);
+	text-align: center;
+	color: var(--text-2);
+}
+
+.setup__state p {
+	margin: 0;
+}
+
+.setup__state .bi {
+	font-size: var(--fs-2xl);
+	line-height: 1;
+	color: var(--text-3);
+}
+
+/* ---------- Loading skeleton ---------- */
+
+.setup__skeleton {
+	display: grid;
+	gap: var(--space-5);
+}
+
+.setup__bone {
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	animation: setup-pulse 1.4s ease-in-out infinite;
+}
+
+.setup__bone--label {
+	width: 8rem;
+	height: 0.75rem;
+	border-radius: var(--radius-pill);
+}
+
+.setup__bone--exam {
+	height: 4.5rem;
+	border-radius: var(--radius-lg);
+}
+
+.setup__bone--card {
+	height: var(--touch-target);
+}
+
+@keyframes setup-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+.setup__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm */
+@media (min-width: 640px) {
+	.setup {
+		--setup-gutter: var(--space-6);
+	}
+
+	.setup__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.setup__options {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* lg: sidebar instead of bottom nav, so the bar sits at the very bottom. */
+@media (min-width: 1024px) {
+	.setup {
+		padding-top: var(--space-7);
+	}
+
+	.setup__exams,
+	.setup__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.setup__bar {
+		bottom: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.setup__bone {
+		animation: none;
+	}
+
+	.setup__exam,
+	.setup__card,
+	.setup__link {
+		transition: none;
+	}
+}

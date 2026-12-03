@@ -1,0 +1,373 @@
+/**
+ * Subjects page: stream pills, subject cards, sticky continue bar.
+ * Location: src/pages/subjects/subjects.styles.css
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ * Breakpoints: sm 640px, lg 1024px (mobile-first).
+ */
+
+/* ---------- Page frame ---------- */
+
+.subjects {
+	--subjects-gutter: var(--space-4);
+
+	display: grid;
+	gap: var(--space-6);
+	max-width: var(--content-max);
+	margin-inline: auto;
+	padding: var(--space-6) var(--subjects-gutter) 0;
+}
+
+.subjects__header {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.subjects__header h1 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-bold);
+	line-height: var(--lh-tight);
+	letter-spacing: -0.01em;
+	color: var(--text-1);
+}
+
+.subjects__header p {
+	margin: 0;
+	line-height: var(--lh-base);
+	color: var(--text-2);
+}
+
+/* ---------- Groups ---------- */
+
+.subjects__form {
+	display: grid;
+	gap: var(--space-7);
+}
+
+/* Also resets the <fieldset> defaults (border, padding, min-width). */
+.subjects__group {
+	display: grid;
+	gap: var(--space-4);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.subjects__group-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+/* Small uppercase section label: legend and h2 share it. */
+.subjects__label {
+	margin: 0;
+	padding: 0;
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-3);
+}
+
+.subjects__hint {
+	margin: 0;
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+}
+
+/*
+ * The real radio/checkbox stays in the page (keyboard, screen readers,
+ * form behaviour) but is invisible and covers its label, so a tap
+ * anywhere on the pill or card toggles it.
+ */
+.subjects__input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+/* ---------- Stream pills ---------- */
+
+.subjects__streams {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.subjects__pill {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border);
+	background: var(--glass-bg);
+	color: var(--text-2);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	transition: background-color var(--transition), border-color var(--transition),
+		color var(--transition);
+}
+
+.subjects__pill:hover {
+	background: var(--glass-bg-hover);
+	color: var(--text-1);
+}
+
+/* Selected stream: accent, because it is the student's choice. */
+.subjects__pill:has(:checked) {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: var(--fw-semibold);
+}
+
+/* ---------- Subject cards ---------- */
+
+.subjects__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.subjects__card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	transition: background-color var(--transition), border-color var(--transition);
+}
+
+.subjects__card-name {
+	min-width: 0;
+	overflow-wrap: anywhere; /* long names wrap instead of overflowing the card */
+}
+
+.subjects__card .bi {
+	flex-shrink: 0;
+	font-size: var(--fs-lg);
+	line-height: 1;
+	color: var(--text-3);
+}
+
+.subjects__card .bi-check-circle-fill {
+	display: none;
+}
+
+/* Hover first, so the checked state below wins when both apply. */
+.subjects__card:hover {
+	background: var(--glass-bg-hover);
+}
+
+.subjects__card:has(:checked) {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+
+.subjects__card:has(:checked) .bi-circle {
+	display: none;
+}
+
+.subjects__card:has(:checked) .bi-check-circle-fill {
+	display: inline-block;
+	color: var(--accent);
+}
+
+/* The input is invisible, so its focus ring is drawn on the pill or card. */
+.subjects__pill:has(:focus-visible),
+.subjects__card:has(:focus-visible) {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- "Use recommended" ---------- */
+
+.subjects__link-btn {
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border: none;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--accent);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	cursor: pointer;
+	transition: background-color var(--transition);
+}
+
+.subjects__link-btn:hover {
+	background: var(--glass-bg-hover);
+}
+
+.subjects__link-btn:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- Sticky continue bar ---------- */
+
+/*
+ * Real blur is worth it here: the subject list scrolls underneath.
+ * On mobile it sits just above the fixed bottom nav, not under it.
+ */
+.subjects__bar {
+	position: sticky;
+	bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-inline: calc(var(--subjects-gutter) * -1); /* full width of the column */
+	padding: var(--space-3) var(--subjects-gutter);
+	background: var(--glass-bg);
+	border-top: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.subjects__bar {
+		background: var(--surface-solid);
+	}
+}
+
+.subjects__count {
+	margin: 0;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-2);
+}
+
+/* ---------- Error state ---------- */
+
+.subjects__state {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-4);
+	padding-block: var(--space-8);
+	text-align: center;
+	color: var(--text-2);
+}
+
+.subjects__state p {
+	margin: 0;
+}
+
+.subjects__state .bi {
+	font-size: var(--fs-2xl);
+	line-height: 1;
+	color: var(--text-3);
+}
+
+/* ---------- Loading skeleton ---------- */
+
+.subjects__skeleton {
+	display: grid;
+	gap: var(--space-5);
+}
+
+.subjects__bone {
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	animation: subjects-pulse 1.4s ease-in-out infinite;
+}
+
+.subjects__bone--label {
+	width: 8rem;
+	height: 0.75rem;
+	border-radius: var(--radius-pill);
+}
+
+.subjects__bone--pill {
+	width: 6.5rem;
+	height: var(--touch-target);
+	border-radius: var(--radius-pill);
+}
+
+.subjects__bone--card {
+	height: var(--touch-target);
+}
+
+@keyframes subjects-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* Read by screen readers, not shown. */
+.subjects__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm */
+@media (min-width: 640px) {
+	.subjects {
+		--subjects-gutter: var(--space-6);
+	}
+
+	.subjects__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* lg: sidebar instead of bottom nav, so the bar sits at the very bottom. */
+@media (min-width: 1024px) {
+	.subjects {
+		padding-top: var(--space-7);
+	}
+
+	.subjects__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.subjects__bar {
+		bottom: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.subjects__bone {
+		animation: none;
+	}
+
+	.subjects__pill,
+	.subjects__card,
+	.subjects__link-btn {
+		transition: none;
+	}
+}

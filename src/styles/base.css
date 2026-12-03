@@ -7,25 +7,25 @@
 *,
 *::before,
 *::after {
-   box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 html {
-   background-color: var(--bg-base);
-   -webkit-text-size-adjust: 100%;
-   text-size-adjust: 100%;
+	background-color: var(--bg-base);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
 }
 
 body {
-   min-height: 100dvh;
-   margin: 0;
-   background-color: var(--bg-base);
-   color: var(--text-1);
-   font-family: var(--font-sans);
-   font-size: var(--fs-md);
-   line-height: var(--lh-base);
-   -webkit-font-smoothing: antialiased;
-   -moz-osx-font-smoothing: grayscale;
+	min-height: 100dvh;
+	margin: 0;
+	background-color: var(--bg-base);
+	color: var(--text-1);
+	font-family: var(--font-sans);
+	font-size: var(--fs-md);
+	line-height: var(--lh-base);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -34,55 +34,54 @@ h3,
 h4,
 h5,
 h6 {
-   margin: 0;
-   line-height: var(--lh-tight);
-   font-weight: var(--fw-bold);
+	margin: 0;
+	line-height: var(--lh-tight);
+	font-weight: var(--fw-bold);
 }
 
 p {
-   margin: 0;
+	margin: 0;
 }
 
 a {
-   color: var(--accent);
+	color: var(--accent);
 }
 
 img,
 svg,
 video {
-   display: block;
-   max-width: 100%;
+	display: block;
+	max-width: 100%;
 }
 
 button,
 input,
 select,
 textarea {
-   font: inherit;
-   color: inherit;
+	font: inherit;
+	color: inherit;
 }
 
 button {
-   cursor: pointer;
+	cursor: pointer;
 }
 
 [hidden] {
-   display: none !important;
+	display: none !important;
 }
 
 :focus-visible {
-   outline: 2px solid var(--focus-ring);
-   outline-offset: 2px;
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-   
-   *,
-   *::before,
-   *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-   }
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

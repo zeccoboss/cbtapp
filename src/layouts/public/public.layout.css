@@ -1,25 +1,291 @@
-.public-layout {
-   min-height: 100dvh;
-   display: flex;
-   flex-direction: column;
-}  
+/**
+ * Public layout: header, content outlet, footer.
+ * Location: src/layouts/public/public.layout.css
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ * Breakpoints: sm 640px, lg 1024px (mobile-first).
+ */
 
+.public-layout {
+	--layout-gutter: var(--space-4);
+
+	/* Lines header and footer content up with the page's centred column. */
+	--layout-inline: max(
+		var(--layout-gutter),
+		calc((100% - var(--content-max)) / 2 + var(--layout-gutter))
+	);
+
+	display: grid;
+	grid-template-rows: auto 1fr auto; /* footer stays at the bottom on short pages */
+	min-height: 100dvh;
+	background: var(--bg-base);
+}
+
+/* ---------- Header ---------- */
+
+/*
+ * The one place real blur earns its cost: the header is sticky,
+ * so page content scrolls underneath it.
+ */
 .public-layout__header {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   padding: 1rem 1.25rem;
+	position: sticky;
+	top: 0;
+	z-index: var(--z-header);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	height: var(--header-height);
+	padding-inline: var(--layout-inline);
+	background: var(--glass-bg);
+	border-bottom: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur))
+		saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* No blur support: a see-through header over text is unreadable, so go solid. */
+@supports not (
+	(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+	.public-layout__header {
+		background: var(--surface-solid);
+	}
+}
+
+.public-layout__brand {
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-bold);
+	letter-spacing: -0.01em;
+	color: var(--text-1);
+	text-decoration: none;
 }
 
 .public-layout__nav {
-   display: flex;
-   gap: 1rem;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
 }
+
+/* Shared by both nav links: same height, same tap target. */
+.public-layout__link,
+.public-layout__cta {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	text-decoration: none;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+/* Log in: quiet text link. */
+.public-layout__link {
+	color: var(--text-2);
+}
+
+.public-layout__link:hover {
+	color: var(--text-1);
+	background: var(--glass-bg-hover);
+}
+
+/* Sign up: the primary action, so it gets the accent. */
+.public-layout__cta {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.public-layout__cta:hover {
+	background: var(--accent-hover);
+}
+
+.public-layout__brand:focus-visible,
+.public-layout__link:focus-visible,
+.public-layout__cta:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
+}
+
+/* ---------- Content ---------- */
 
 .public-layout__content {
-   flex: 1;
+	min-width: 0; /* lets wide children shrink instead of overflowing the grid */
 }
 
+/* ---------- Footer ---------- */
+
 .public-layout__footer {
-   padding: 1.5rem 1.25rem;
+	padding: var(--space-6) var(--layout-inline);
+	border-top: 1px solid var(--border);
+	color: var(--text-3);
+	font-size: var(--fs-sm);
+}
+
+/* Logged-in user icon: round tap target, no text */
+.public-layout__icon {
+	display: inline-grid;
+	place-items: center;
+	width: var(--touch-target);
+	height: var(--touch-target);
+	border-radius: var(--radius-pill);
+	color: var(--text-2);
+	font-size: var(--fs-2xl);
+	text-decoration: none;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.public-layout__icon:hover {
+	color: var(--text-1);
+	background: var(--glass-bg-hover);
+}
+
+.public-layout__icon:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
+}
+
+/* ---------- Footer ---------- */
+
+.public-layout__footer {
+	display: grid;
+	gap: var(--space-6);
+	padding: var(--space-7) var(--layout-inline) var(--space-5);
+	border-top: 1px solid var(--border);
+	color: var(--text-3);
+	font-size: var(--fs-sm);
+}
+
+.public-layout__footer-grid {
+	display: grid;
+	gap: var(--space-6);
+}
+
+.public-layout__footer h2 {
+	margin: 0 0 var(--space-3);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	color: var(--text-1);
+}
+
+.public-layout__footer p {
+	margin: 0;
+}
+
+.public-layout__footer ul {
+	display: grid;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.public-layout__footer-brand {
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+	margin-bottom: var(--space-2);
+}
+
+.public-layout__footer a {
+	color: var(--text-2);
+	text-decoration: none;
+}
+
+.public-layout__footer a:hover {
+	color: var(--text-1);
+}
+
+.public-layout__footer a:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+.public-layout__contact {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.public-layout__soon {
+	display: inline-block;
+	margin-left: var(--space-2);
+	padding: 0.125rem var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-xs);
+	white-space: nowrap;
+}
+
+/* Bottom bar: copyright left, theme switch right */
+.public-layout__footer-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-top: var(--space-5);
+	border-top: 1px solid var(--border);
+}
+
+.public-layout__theme {
+	display: inline-flex;
+	padding: var(--space-1);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+}
+
+.public-layout__theme button {
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--text-2);
+	font: inherit;
+	cursor: pointer;
+}
+
+.public-layout__theme button[aria-pressed="true"] {
+	background: var(--accent-soft);
+	color: var(--text-1);
+	font-weight: var(--fw-semibold);
+}
+
+.public-layout__theme button:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm */
+@media (min-width: 640px) {
+	.public-layout {
+		--layout-gutter: var(--space-6);
+	}
+
+	.public-layout__footer-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.public-layout__footer-grid {
+		grid-template-columns: 2fr repeat(4, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.public-layout__link,
+	.public-layout__cta {
+		transition: none;
+	}
 }

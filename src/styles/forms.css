@@ -1,0 +1,135 @@
+/**
+ * Shared form styles: page header, fields, hints, errors, form footer.
+ * Location: src/styles/forms.css (imported once from style.css)
+ *
+ * Used by login, signup, and later settings and admin forms.
+ * Uses tokens from src/styles/tokens.css only.
+ */
+
+/* ---------- Header above a form ---------- */
+
+.form-header {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.form-header h1 {
+	margin: 0;
+	font-size: var(--fs-3xl);
+	font-weight: var(--fw-bold);
+	line-height: var(--lh-tight);
+	letter-spacing: -0.02em;
+	color: var(--text-1);
+}
+
+.form-header p {
+	margin: 0;
+	line-height: var(--lh-base);
+	color: var(--text-2);
+}
+
+/* ---------- Form ---------- */
+
+.form {
+	display: grid;
+	gap: var(--space-5);
+	margin-top: var(--space-6);
+}
+
+/* Form-level error (wrong password, network down...). */
+.form__error {
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--danger);
+	border-radius: var(--radius-md);
+	font-size: var(--fs-sm);
+	line-height: var(--lh-base);
+	color: var(--danger);
+}
+
+/* ---------- Field: label + input + hint + error ---------- */
+
+.field {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.field__label {
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	color: var(--text-1);
+}
+
+.field__input {
+	width: 100%;
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--input-border);
+	border-radius: var(--radius-md);
+	background: var(--surface-solid);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-md); /* 16px or more: stops iOS zooming in on focus */
+	transition: border-color var(--transition);
+}
+
+.field__input:hover {
+	border-color: var(--text-3);
+}
+
+.field__input:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 1px;
+	border-color: var(--focus-ring);
+}
+
+/* Set by setState() when a field has an error. */
+.field__input[aria-invalid="true"] {
+	border-color: var(--danger);
+}
+
+.field__hint,
+.field__error {
+	margin: 0;
+	font-size: var(--fs-sm);
+	line-height: var(--lh-base);
+}
+
+.field__hint {
+	color: var(--text-3);
+}
+
+.field__error {
+	color: var(--danger);
+}
+
+/* ---------- Footer under a form ("New here? Create an account") ---------- */
+
+.form-footer {
+	margin: var(--space-6) 0 0;
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+}
+
+/* Inline links keep their underline: colour alone isn't enough to spot a link. */
+.form-footer a {
+	color: var(--accent);
+	font-weight: var(--fw-semibold);
+	text-underline-offset: 0.2em;
+}
+
+.form-footer a:hover {
+	color: var(--accent-hover);
+}
+
+.form-footer a:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.field__input {
+		transition: none;
+	}
+}

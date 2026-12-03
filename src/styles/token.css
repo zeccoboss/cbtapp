@@ -139,6 +139,7 @@
 	--sidebar-width: 16rem;
 	--content-max: 70rem;
 	--touch-target: 2.75rem;
+	--bottom-nav-height: 4rem;
 
 	/* Stacking order */
 	--z-header: 100;

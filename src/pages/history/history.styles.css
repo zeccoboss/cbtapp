@@ -1,0 +1,110 @@
+/** History page. Location: src/pages/history/history.styles.css */
+
+.history {
+	display: grid;
+	gap: var(--space-5);
+	max-width: var(--content-max);
+	margin-inline: auto;
+}
+
+.history__header h1 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+}
+
+.history__header p,
+.history__note,
+.history__meta,
+.history__subjects {
+	margin: 0;
+	color: var(--text-2);
+}
+
+.history__list {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.history__card {
+	display: grid;
+	gap: var(--space-2);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+	color: inherit;
+	text-decoration: none;
+	transition: background var(--transition);
+}
+
+.history__card:hover {
+	background: var(--glass-bg-hover);
+}
+
+.history__card:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.history__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	color: var(--text-1);
+}
+
+.history__badge {
+	padding: var(--space-1) var(--space-3);
+	border-radius: var(--radius-pill);
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+}
+
+.history__badge--open {
+	color: var(--text-2);
+	background: var(--glass-bg-hover);
+}
+
+.history__subjects {
+	font-size: var(--fs-sm);
+}
+
+.history__score {
+	margin: 0;
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+}
+
+.history__score span,
+.history__score--resume {
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium, 500);
+	color: var(--accent);
+}
+
+.history__empty {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-3);
+	padding: var(--space-8, 2rem) 0;
+	text-align: center;
+	color: var(--text-2);
+}
+
+.history__empty .bi {
+	font-size: var(--fs-3xl);
+	color: var(--text-3);
+}
+
+.history__empty p {
+	margin: 0;
+}

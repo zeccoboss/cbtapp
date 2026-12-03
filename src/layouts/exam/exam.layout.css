@@ -1,11 +1,23 @@
+/**
+ * Exam layout: one full-screen scroll area, no sidebar or bottom nav.
+ * Location: src/layouts/exam/exam.layout.css
+ *
+ * The exam page draws its own top bar (timer, submit) and bottom bar
+ * (previous, flag, next). Both are sticky inside .exam-layout__content,
+ * which is the element that scrolls, not the window.
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ */
+
 .exam-layout {
-   height: 100dvh;
-   display: flex;
-   flex-direction: column;
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+	background: var(--bg-base);
 }
 
 .exam-layout__content {
-   flex: 1;
-   min-height: 0;
-   overflow: auto;
+	flex: 1;
+	min-height: 0; /* lets the flex child shrink so overflow can scroll */
+	overflow: auto;
 }

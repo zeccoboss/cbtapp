@@ -1,0 +1,27 @@
+{
+	"name": "cbtapp",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@vitejs/devtools": "^0.8.3",
+		"@vitejs/devtools-rolldown": "^0.8.3",
+		"@vitejs/devtools-vite": "^0.8.3",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.2",
+		"vite": "^8.4.0"
+	},
+	"dependencies": {
+		"@supabase/supabase-js": "^2.120.0",
+		"bootstrap-icons": "^1.13.2",
+		"navigo": "^8.11.1"
+	}
+}

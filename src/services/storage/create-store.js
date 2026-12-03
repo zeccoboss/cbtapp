@@ -1,6 +1,6 @@
 import { appConfig } from "@src/config/app.config.js";
 
-const buildKey = (key) => `${appConfig.APP_NAME}--${key}`;
+const buildKey = (/** @type {String} */ key) => `${appConfig.APP_NAME}--${key}`;
 
 /**
  * Builds a namespaced, JSON-safe store on top of a web storage area.
@@ -8,31 +8,31 @@ const buildKey = (key) => `${appConfig.APP_NAME}--${key}`;
  * @param {() => Storage} getStorage  A getter, so touching the storage stays inside try/catch
  */
 export function createStore(label, getStorage) {
-   return {
-      get(key) {
-         try {
-            const data = getStorage().getItem(buildKey(key));
-            return data ? JSON.parse(data) : null;
-         } catch (err) {
-            console.error(`[${label}]:`, err);
-            return null;
-         }
-      },
-      
-      set(key, value) {
-         try {
-            getStorage().setItem(buildKey(key), JSON.stringify(value));
-         } catch (err) {
-            console.error(`[${label}]:`, err);
-         }
-      },
-      
-      remove(key) {
-         try {
-            getStorage().removeItem(buildKey(key));
-         } catch (err) {
-            console.error(`[${label}]:`, err);
-         }
-      },
-   };
+	return {
+		get(/** @type {String} */ key) {
+			try {
+				const data = getStorage().getItem(buildKey(key));
+				return data ? JSON.parse(data) : null;
+			} catch (err) {
+				console.error(`[${label}]:`, err);
+				return null;
+			}
+		},
+
+		set(/** @type {String} */ key, /** @type {any} */ value) {
+			try {
+				getStorage().setItem(buildKey(key), JSON.stringify(value));
+			} catch (err) {
+				console.error(`[${label}]:`, err);
+			}
+		},
+
+		remove(/** @type {String} */ key) {
+			try {
+				getStorage().removeItem(buildKey(key));
+			} catch (err) {
+				console.error(`[${label}]:`, err);
+			}
+		},
+	};
 }

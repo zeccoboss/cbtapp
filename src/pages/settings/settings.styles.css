@@ -1,0 +1,249 @@
+/** Settings page. Location: src/pages/settings/settings.styles.css */
+
+.settings {
+	display: grid;
+	gap: var(--space-5);
+	max-width: var(--content-max);
+	margin-inline: auto;
+	padding: var(--space-5) var(--space-4);
+}
+
+.settings h1,
+.settings h2 {
+	margin: 0;
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+}
+.settings h1 {
+	font-size: var(--fs-2xl);
+}
+.settings h2 {
+	font-size: var(--fs-xl);
+}
+
+.settings p {
+	margin: 0;
+}
+
+/* ---------- Mobile: list OR panel ---------- */
+
+.settings[data-mode="list"] .settings__panel,
+.settings[data-mode="detail"] .settings__list {
+	display: none;
+}
+
+.settings__list,
+.settings__panel {
+	display: grid;
+	align-content: start;
+	gap: var(--space-4);
+	min-width: 0;
+}
+
+.settings__list ul {
+	display: grid;
+	gap: var(--space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ---------- Identity card ---------- */
+
+.settings__me {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	padding: var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+}
+
+.settings__avatar {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--radius-pill);
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: var(--fw-bold);
+}
+
+.settings__me-name {
+	font-weight: var(--fw-semibold);
+	color: var(--text-1);
+}
+.settings__me-email {
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+	overflow-wrap: anywhere;
+}
+
+/* ---------- List rows ---------- */
+
+.settings__item {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border-radius: var(--radius-md);
+	color: var(--text-1);
+	text-decoration: none;
+	transition: background-color var(--transition);
+}
+
+.settings__item:hover {
+	background: var(--glass-bg-hover);
+}
+.settings__item .bi:first-child {
+	font-size: var(--fs-lg);
+	color: var(--text-2);
+}
+.settings__item span {
+	flex: 1;
+}
+.settings__chevron {
+	color: var(--text-3);
+}
+
+.settings__item:focus-visible,
+.settings__back:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.settings__back {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	justify-self: start;
+	min-height: var(--touch-target);
+	color: var(--text-2);
+	text-decoration: none;
+}
+
+/* ---------- Panel rows ---------- */
+
+.settings__row {
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+}
+
+.settings__row-main {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+}
+
+/* [hidden] must win over the display set above */
+.settings__row-main[hidden],
+.settings__edit[hidden] {
+	display: none;
+}
+
+.settings__label {
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+}
+.settings__value {
+	color: var(--text-1);
+	overflow-wrap: anywhere;
+}
+.settings__hint {
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+.settings__actions {
+	display: flex;
+	gap: var(--space-3);
+}
+
+/* btn--text drops the tap target; put it back for the row actions */
+.settings__row-main .btn--text,
+.settings__actions .btn--text,
+.settings__logout {
+	min-height: auto;
+	padding-inline: var(--space-2);
+}
+
+/* Log out is a destructive-ish action: danger colour, also on hover */
+.settings__logout,
+.settings__logout:hover:not(:disabled) {
+	justify-self: start;
+	color: var(--danger);
+}
+
+/* ---------- Radio choices (stream, theme) ---------- */
+
+.settings__choices {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.settings__choice {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+	cursor: pointer;
+}
+
+.settings__choice span {
+	display: grid;
+	color: var(--text-1);
+}
+.settings__choice small {
+	color: var(--text-3);
+}
+.settings__choice:has(input:checked) {
+	border-color: var(--accent);
+}
+.settings__choice:has(input:focus-visible) {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- lg: list + panel side by side ---------- */
+
+@media (min-width: 1024px) {
+	.settings {
+		grid-template-columns: 17rem minmax(0, 1fr);
+		align-items: start;
+		gap: var(--space-7);
+		padding: var(--space-7) var(--space-6);
+	}
+
+	.settings[data-mode] .settings__list,
+	.settings[data-mode] .settings__panel {
+		display: grid;
+	}
+
+	.settings__back,
+	.settings__chevron {
+		display: none;
+	}
+
+	.settings__item[data-active] {
+		background: var(--accent-soft);
+		font-weight: var(--fw-semibold);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.settings__item {
+		transition: none;
+	}
+}

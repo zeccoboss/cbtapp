@@ -1,29 +1,24 @@
-.signup {
-   width: 100%;
-   max-width: 24rem;
+/**
+ * Signup page: only what is unique to signup.
+ * Fields, buttons and the form header come from src/styles/forms.css and buttons.css.
+ * Location: src/pages/signup/signup.styles.css
+ */
+
+/* "Check your inbox" panel. */
+.signup__sent {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-5);
 }
 
-.signup__form {
-   display: grid;
-   gap: 1rem;
-   margin-top: 1.5rem;
+.signup__sent-icon {
+	font-size: var(--fs-4xl);
+	line-height: 1;
+	color: var(--accent);
 }
 
-.signup__field {
-   display: grid;
-   gap: 0.375rem;
-}
-
-.signup__field input {
-   width: 100%;
-   padding: 0.75rem;
-   font-size: 1rem;
-}
-
-.signup__submit {
-   padding: 0.75rem 1rem;
-}
-
-.signup__alt {
-   margin-top: 1.5rem;
+.signup__sent strong {
+	color: var(--text-1);
+	font-weight: var(--fw-semibold);
+	overflow-wrap: anywhere; /* long emails wrap instead of overflowing on phones */
 }

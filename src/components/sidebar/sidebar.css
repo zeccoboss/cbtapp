@@ -1,0 +1,183 @@
+/**
+ * App navigation.
+ * Location: src/components/sidebar/sidebar.css
+ *
+ * Mobile: fixed bottom bar. lg (1024px) and up: sidebar column.
+ * The lg breakpoint must match app.layout.css, or the two disagree
+ * about where the nav is.
+ *
+ * Uses tokens from src/styles/token.css only.
+ */
+
+/* ---------- Mobile: bottom bar ---------- */
+
+/*
+ * Real blur is worth it here: page content scrolls underneath the bar.
+ */
+.sidebar {
+	position: fixed;
+	inset: auto 0 0 0;
+	z-index: var(--z-header);
+	display: flex;
+	padding-bottom: env(safe-area-inset-bottom);
+	background: var(--glass-bg);
+	border-top: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur))
+		saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not (
+	(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+	.sidebar {
+		background: var(--surface-solid);
+	}
+}
+
+/* Brand and logout only show on desktop (mobile logout goes on the settings page). */
+.sidebar__brand,
+.sidebar__logout {
+	display: none;
+}
+
+.sidebar__list {
+	display: flex;
+	flex: 1;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sidebar__list li {
+	flex: 1;
+}
+
+.sidebar__link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-1);
+	height: var(--bottom-nav-height);
+	color: var(--text-3);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-medium);
+	text-decoration: none;
+	transition:
+		color var(--transition),
+		background-color var(--transition);
+}
+
+.sidebar__link .bi {
+	font-size: var(--fs-xl);
+	line-height: 1;
+}
+
+.sidebar__link:hover {
+	color: var(--text-1);
+}
+
+/* Current page: accent is meaningful here, it says "you are here". */
+.sidebar__link[aria-current="page"] {
+	color: var(--accent);
+}
+
+.sidebar__link:focus-visible,
+.sidebar__brand:focus-visible,
+.sidebar__logout:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: -2px;
+	border-radius: var(--radius-md);
+}
+
+/* ---------- lg: sidebar ---------- */
+
+@media (min-width: 1024px) {
+	.sidebar {
+		position: static;
+		flex-direction: column;
+		gap: var(--space-6);
+		height: 100%;
+		padding: var(--space-5) var(--space-4);
+		border-top: none;
+		border-right: 1px solid var(--glass-border);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none; /* nothing scrolls behind a sidebar */
+	}
+
+	.sidebar__brand {
+		display: block;
+		padding-inline: var(--space-3);
+		font-size: var(--fs-lg);
+		font-weight: var(--fw-bold);
+		letter-spacing: -0.01em;
+		color: var(--text-1);
+		text-decoration: none;
+	}
+
+	.sidebar__list {
+		flex: 0;
+		flex-direction: column;
+		gap: var(--space-1);
+	}
+
+	.sidebar__link,
+	.sidebar__logout {
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: var(--space-3);
+		height: auto;
+		min-height: var(--touch-target);
+		padding-inline: var(--space-3);
+		border-radius: var(--radius-md);
+		font-size: var(--fs-md);
+	}
+
+	.sidebar__link .bi,
+	.sidebar__logout .bi {
+		font-size: var(--fs-lg);
+	}
+
+	.sidebar__link:hover {
+		background: var(--glass-bg-hover);
+	}
+
+	.sidebar__link[aria-current="page"] {
+		background: var(--accent-soft);
+		font-weight: var(--fw-semibold);
+	}
+
+	/* Pinned to the bottom of the sidebar. */
+	.sidebar__logout {
+		display: flex;
+		align-items: center;
+		margin-top: auto;
+		border: none;
+		background: none;
+		color: var(--text-2);
+		font: inherit;
+		font-weight: var(--fw-medium);
+		cursor: pointer;
+		transition:
+			color var(--transition),
+			background-color var(--transition);
+	}
+
+	.sidebar__logout:hover:not(:disabled) {
+		color: var(--danger);
+		background: var(--glass-bg-hover);
+	}
+
+	.sidebar__logout:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sidebar__link,
+	.sidebar__logout {
+		transition: none;
+	}
+}

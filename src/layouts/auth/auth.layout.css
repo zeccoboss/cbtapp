@@ -1,28 +1,120 @@
+/**
+ * Auth layout: intro panel + form area (login, signup).
+ * Location: src/layouts/auth/auth.layout.css
+ *
+ * Mobile: compact brand bar on top, form below.
+ * lg and up: intro panel on the left, form on the right.
+ * Intro text comes from each route's `intro` in routes.js.
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ */
+
 .auth-layout {
-   min-height: 100dvh;
-   display: grid;
-   grid-template-columns: 1fr;
+	display: grid;
+	grid-template-rows: auto 1fr;
+	min-height: 100dvh;
+	background: var(--bg-base);
 }
 
+/* ---------- Intro panel ---------- */
+
+/* Mobile: just the brand, centred, so there is always a way back home. */
 .auth-layout__intro {
-   display: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--header-height);
+	padding-inline: var(--space-4);
+	border-bottom: 1px solid var(--border);
 }
+
+.auth-layout__brand {
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-bold);
+	letter-spacing: -0.01em;
+	color: var(--text-1);
+	text-decoration: none;
+}
+
+.auth-layout__brand:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
+}
+
+/* Mobile: brand only, the message would push the form down. */
+.auth-layout__message {
+	display: none;
+}
+
+/* ---------- Form area ---------- */
 
 .auth-layout__content {
-   display: grid;
-   place-items: center;
-   padding: 1.5rem 1.25rem;
+	display: grid;
+	place-items: center;
+	padding: var(--space-7) var(--space-4);
+	min-width: 0;
 }
 
-@media (min-width: 900px) {
-   .auth-layout {
-      grid-template-columns: 1fr 1fr;
-   }
-   
-   .auth-layout__intro {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 2rem;
-   }
+/*
+ * Every auth page gets the same comfortable form width, set once here
+ * instead of in each page's stylesheet.
+ */
+.auth-layout__content > * {
+	width: min(100%, 24rem);
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm */
+@media (min-width: 640px) {
+	.auth-layout__intro {
+		padding-inline: var(--space-6);
+	}
+}
+
+/* lg */
+@media (min-width: 1024px) {
+	.auth-layout {
+		grid-template-rows: none;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+
+	.auth-layout__intro {
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start; /* undo the mobile centring: brand sits at the top */
+		gap: var(--space-6);
+		padding: var(--space-7);
+		border-bottom: none;
+		border-right: 1px solid var(--glass-border);
+		background: var(--glass-bg);
+	}
+
+	.auth-layout__message {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 24rem;
+		margin-block: auto; /* centres the message in the space below the brand */
+	}
+
+	.auth-layout__title {
+		margin: 0;
+		font-size: var(--fs-3xl);
+		font-weight: var(--fw-bold);
+		line-height: var(--lh-tight);
+		letter-spacing: -0.02em;
+		color: var(--text-1);
+	}
+
+	.auth-layout__text {
+		margin: 0;
+		font-size: var(--fs-lg);
+		line-height: var(--lh-base);
+		color: var(--text-2);
+	}
+
+	.auth-layout__content {
+		padding: var(--space-8) var(--space-6);
+	}
 }

@@ -1,0 +1,76 @@
+/**
+ * Shared buttons.
+ * Location: src/styles/buttons.css (imported once from style.css)
+ *
+ *   .btn            base: size, shape, focus, disabled
+ *   .btn--primary   the main action on a screen (accent fill)
+ *   .btn--text      a quiet action that looks like a link
+ *   .btn--block     full width
+ *
+ * Works on <button> and <a>.
+ * Uses tokens from src/styles/tokens.css only.
+ */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-5);
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--text-1);
+	font: inherit;
+	font-weight: var(--fw-semibold);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 3px;
+}
+
+.btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* ---------- Variants ---------- */
+
+.btn--primary {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+.btn--text {
+	min-height: auto;
+	padding: 0;
+	border-radius: var(--radius-sm);
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.btn--text:hover:not(:disabled) {
+	color: var(--accent-hover);
+}
+
+.btn--block {
+	width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: none;
+	}
+}

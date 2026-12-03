@@ -1,17 +1,28 @@
-import './app.layout.css';
-import { createSidebar } from '../../components/sidebar/sidebar.js';
+import "./app.layout.css";
+import { createSidebar } from "@src/components/sidebar/sidebar.js";
 
-export default function AppLayout({ onDestroy }) {
-   const el = document.createElement('div');
-   el.className = 'app-layout';
-   
-   el.innerHTML = `
+/**
+ * Logged-in pages: navigation + content outlet.
+ *
+ * @param {Object} hooks - From mount.js.
+ * @param {(fn: Function) => void} hooks.onDestroy
+ * @param {(fn: Function) => void} hooks.onRouteChange
+ * @returns {HTMLElement}
+ */
+export default function AppLayout({ onDestroy, onRouteChange }) {
+	const el = document.createElement("div");
+	el.className = "app-layout";
+
+	el.innerHTML = `
     <aside class="app-layout__sidebar" data-sidebar></aside>
     <main class="app-layout__content" data-outlet></main>
   `;
-   
-   // Sidebar gets onDestroy so it can unsubscribe its bus listeners when the layout goes
-   el.querySelector('[data-sidebar]').append(createSidebar({ onDestroy }));
-   
-   return el;
+
+	// The sidebar uses the layout's hooks: onRouteChange to mark the active link,
+	// onDestroy to stop work once the layout is gone.
+	el.querySelector("[data-sidebar]").append(
+		createSidebar({ onDestroy, onRouteChange }),
+	);
+
+	return el;
 }

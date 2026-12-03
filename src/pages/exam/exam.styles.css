@@ -1,0 +1,549 @@
+/**
+ * Exam page: top bar, subject tabs, question, palette, bottom bar, submit dialog.
+ * Location: src/pages/exam/exam.styles.css
+ *
+ * Lives inside the exam layout, whose .exam-layout__content is the scroll
+ * area, so the sticky top and bottom bars stick to that, not the window.
+ *
+ * Uses tokens from src/styles/tokens.css only.
+ * Breakpoints: sm 640px, lg 1024px (mobile-first).
+ */
+
+.exam {
+	--exam-gutter: var(--space-4);
+
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+/* ---------- Top bar ---------- */
+
+.exam__top {
+	position: sticky;
+	top: 0;
+	z-index: var(--z-header);
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	min-height: var(--header-height);
+	padding-inline: var(--exam-gutter);
+	background: var(--glass-bg);
+	border-bottom: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur))
+		saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.exam__title {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.exam__timer {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-semibold);
+	font-variant-numeric: tabular-nums; /* digits don't jiggle every second */
+	color: var(--text-1);
+}
+
+/* Last five minutes: the one place red is meaningful on this screen. */
+.exam__timer.is-low {
+	color: var(--danger);
+}
+
+/* ---------- Subject tabs ---------- */
+
+.exam__tabs {
+	display: flex;
+	gap: var(--space-2);
+	overflow-x: auto; /* many subjects scroll sideways on phones */
+	padding: var(--space-3) var(--exam-gutter);
+	border-bottom: 1px solid var(--border);
+	scrollbar-width: thin;
+}
+
+.exam__tab {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border);
+	background: var(--glass-bg);
+	color: var(--text-2);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	cursor: pointer;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.exam__tab:hover {
+	background: var(--glass-bg-hover);
+	color: var(--text-1);
+}
+
+.exam__tab[aria-current="true"] {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: var(--fw-semibold);
+}
+
+.exam__tab-count {
+	font-size: var(--fs-xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--text-3);
+}
+
+/* ---------- Main area ---------- */
+
+.exam__main {
+	flex: 1;
+	display: grid;
+	gap: var(--space-6);
+	width: 100%;
+	max-width: var(--content-max);
+	margin-inline: auto;
+	padding: var(--space-6) var(--exam-gutter);
+}
+
+.exam__question {
+	display: grid;
+	align-content: start;
+	gap: var(--space-5);
+	min-width: 0;
+}
+
+.exam__meta {
+	margin: 0;
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+}
+
+.exam__body {
+	font-size: var(--fs-lg);
+	line-height: var(--lh-base);
+	color: var(--text-1);
+	white-space: pre-wrap; /* keep line breaks typed into the question */
+	overflow-wrap: anywhere;
+}
+
+.exam__image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border);
+}
+
+/* ---------- Options ---------- */
+
+.exam__options {
+	display: grid;
+	gap: var(--space-3);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.exam__option {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	line-height: var(--lh-base);
+	transition:
+		background-color var(--transition),
+		border-color var(--transition);
+}
+
+/* Invisible real radio covering the row: tap anywhere; arrow keys still work. */
+.exam__input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.exam__letter {
+	display: inline-grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	color: var(--text-2);
+}
+
+.exam__option-text {
+	display: grid;
+	gap: var(--space-2);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.exam__option:hover {
+	background: var(--glass-bg-hover);
+}
+
+.exam__option:has(:checked) {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+
+.exam__option:has(:checked) .exam__letter {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.exam__option:has(:focus-visible) {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.exam__clear {
+	justify-self: start;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border: none;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--text-2);
+	font: inherit;
+	font-size: var(--fs-sm);
+	cursor: pointer;
+}
+
+.exam__clear:hover {
+	background: var(--glass-bg-hover);
+	color: var(--text-1);
+}
+
+/* ---------- Palette ---------- */
+
+.exam__side {
+	display: grid;
+	align-content: start;
+	gap: var(--space-4);
+}
+
+.exam__label {
+	margin: 0;
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-3);
+}
+
+.exam__palette {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+	gap: var(--space-2);
+}
+
+.exam__cell {
+	position: relative;
+	min-height: var(--touch-target);
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background: var(--glass-bg);
+	color: var(--text-2);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+}
+
+.exam__cell:hover {
+	background: var(--glass-bg-hover);
+}
+
+.exam__cell.is-answered {
+	border-color: var(--answered);
+	background: var(--answered);
+	color: var(--on-answered);
+}
+
+/* Flagged shows as a corner marker, so "answered + flagged" stays readable. */
+.exam__cell.is-flagged::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: var(--radius-pill);
+	background: var(--flagged);
+}
+
+.exam__cell.is-current {
+	outline: 2px solid var(--current-ring);
+	outline-offset: 2px;
+}
+
+.exam__cell:focus-visible,
+.exam__tab:focus-visible,
+.exam__nav-btn:focus-visible,
+.exam__clear:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.exam__key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+.exam__key li {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.exam__swatch {
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+}
+
+.exam__swatch--answered {
+	border-color: var(--answered);
+	background: var(--answered);
+}
+
+.exam__swatch--flagged {
+	border-color: var(--flagged);
+	background: var(--flagged);
+	border-radius: var(--radius-pill);
+}
+
+/* Shortcuts only help with a keyboard: hidden on phones. */
+.exam__shortcuts {
+	display: none;
+	margin: 0;
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+/* ---------- Bottom bar ---------- */
+
+.exam__nav {
+	position: sticky;
+	bottom: 0;
+	z-index: var(--z-header);
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--space-2);
+	padding: var(--space-3) var(--exam-gutter)
+		calc(var(--space-3) + env(safe-area-inset-bottom));
+	background: var(--glass-bg);
+	border-top: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(var(--glass-blur))
+		saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+@supports not (
+	(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+	.exam__top,
+	.exam__nav {
+		background: var(--surface-solid);
+	}
+}
+
+.exam__nav-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	cursor: pointer;
+	transition: background-color var(--transition);
+}
+
+.exam__nav-btn:hover:not(:disabled) {
+	background: var(--glass-bg-hover);
+}
+
+.exam__nav-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.exam__nav-btn[aria-pressed="true"] {
+	border-color: var(--flagged);
+	color: var(--flagged);
+}
+
+/* ---------- Submit dialog ---------- */
+
+.exam__dialog {
+	width: min(100% - 2 * var(--space-4), 28rem);
+	padding: var(--space-6);
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--glass-border);
+	background: var(--surface-solid);
+	color: var(--text-1);
+}
+
+.exam__dialog::backdrop {
+	background: rgb(0 0 0 / 0.5);
+}
+
+.exam__dialog h2 {
+	margin: 0 0 var(--space-4);
+	font-size: var(--fs-xl);
+}
+
+.exam__summary {
+	display: grid;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-4);
+	padding: 0;
+	list-style: none;
+	font-size: var(--fs-sm);
+}
+
+.exam__summary li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-block: var(--space-2);
+	border-bottom: 1px solid var(--border);
+	font-variant-numeric: tabular-nums;
+}
+
+.exam__warning {
+	margin: 0 0 var(--space-5);
+	font-size: var(--fs-sm);
+	line-height: var(--lh-base);
+	color: var(--text-2);
+}
+
+.exam__dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-3);
+}
+
+/* ---------- Empty state ---------- */
+
+.exam__state {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-4);
+	padding: var(--space-8) var(--space-4);
+	text-align: center;
+	color: var(--text-2);
+}
+
+.exam__state p {
+	margin: 0;
+}
+
+.exam__state .bi {
+	font-size: var(--fs-2xl);
+	color: var(--text-3);
+}
+
+.exam__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm */
+@media (min-width: 640px) {
+	.exam {
+		--exam-gutter: var(--space-6);
+	}
+}
+
+/* lg: question on the left, palette beside it. */
+@media (min-width: 1024px) {
+	.exam__main {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+		gap: var(--space-8);
+		padding-block: var(--space-7);
+	}
+
+	.exam__side {
+		position: sticky;
+		top: calc(var(--header-height) + var(--space-5));
+		align-self: start;
+	}
+
+	.exam__shortcuts {
+		display: block;
+	}
+
+	.exam__nav {
+		grid-template-columns: auto auto auto;
+		justify-content: center;
+		gap: var(--space-4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.exam__tab,
+	.exam__option,
+	.exam__nav-btn {
+		transition: none;
+	}
+}

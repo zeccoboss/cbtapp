@@ -1,27 +1,39 @@
+/**
+ * App layout: navigation + content.
+ * Location: src/layouts/app/app.layout.css
+ *
+ * Mobile: content full width, bottom bar fixed over it.
+ * lg (1024px) and up: sidebar column + content. Must match sidebar.css.
+ *
+ * Uses tokens from src/styles/token.css only.
+ */
+
 .app-layout {
-   min-height: 100dvh;
-   display: grid;
-   grid-template-columns: 1fr;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 100dvh;
+	background: var(--bg-base);
+	align-content: start;
 }
 
 .app-layout__content {
-   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+	min-width: 0;
+	/* Room for the fixed bottom bar, so it never covers the last thing on the page. */
+	padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
 }
 
-@media (min-width: 900px) {
-   .app-layout__content {
-      padding-bottom: 1.25rem;
-   }
-}
+@media (min-width: 1024px) {
+	.app-layout {
+		grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+	}
 
-@media (min-width: 900px) {
-   .app-layout {
-      grid-template-columns: 16rem 1fr;
-   }
-   
-   .app-layout__sidebar {
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-   }
+	.app-layout__sidebar {
+		position: sticky;
+		top: 0;
+		height: 100dvh;
+	}
+
+	.app-layout__content {
+		padding-bottom: 0;
+	}
 }

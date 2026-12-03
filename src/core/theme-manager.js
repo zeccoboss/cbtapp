@@ -1,9 +1,9 @@
-import { bus } from "@zecco/core/event-bus.js";
-import { THEME } from "@zecco/core/event-names.js";
+import { bus } from "./event-bus.js";
+import { THEME } from "@src/core/event-names.js";
 import {
-   readFromLocalStorage,
-   writeToLocalStorage,
-} from "@zecco/services/storage/local-storage.js";
+	readFromLocalStorage,
+	writeToLocalStorage,
+} from "@src/services/storage/local-storage.js";
 
 /**
  * What the user chose.
@@ -24,11 +24,11 @@ import {
 
 /** Every value a user can choose, in the order a settings page would list them. */
 export const THEME_PREFERENCES = Object.freeze(
-   /** @type {ThemePreference[]} */
-   (["system", "light", "dark"]),
+	/** @type {ThemePreference[]} */
+	(["system", "light", "dark"]),
 );
 
-const STORAGE_KEY = "theme";
+const STORAGE_KEY = "App_Theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 /**
@@ -52,83 +52,83 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
  * bus.on(THEME.CHANGED, ({ applied }) => { ... });
  */
 class ThemeManager {
-   /** @type {ThemePreference} */
-   #preference = "system";
-   
-   /** @type {AppliedTheme} */
-   #applied = "light";
-   
-   #systemQuery = window.matchMedia(DARK_QUERY);
-   
-   #started = false;
-   
-   /**
-    * Read the saved preference, apply it, and start following the OS.
-    * Safe to call more than once.
-    */
-   init() {
-      if (this.#started) return;
-      this.#started = true;
-      
-      this.#preference = this.#readSaved();
-      this.#applied = this.#resolve();
-      this.#paint();
-      
-      this.#systemQuery.addEventListener("change", () => {
-         if (this.#preference === "system") this.#update();
-      });
-   }
-   
-   /** @returns {ThemePreference} */
-   get preference() {
-      return this.#preference;
-   }
-   
-   /** @returns {AppliedTheme} */
-   get applied() {
-      return this.#applied;
-   }
-   
-   /**
-    * Change the preference, save it and apply it. Unknown values are ignored.
-    * @param {ThemePreference} preference
-    */
-   set(preference) {
-      if (!THEME_PREFERENCES.includes(preference)) return;
-      if (preference === this.#preference) return;
-      
-      this.#preference = preference;
-      writeToLocalStorage(STORAGE_KEY, preference);
-      this.#update();
-   }
-   
-   /** @returns {ThemePreference} The saved value, or "system" if missing or invalid. */
-   #readSaved() {
-      const saved = readFromLocalStorage(STORAGE_KEY);
-      return THEME_PREFERENCES.includes(saved) ? saved : "system";
-   }
-   
-   /** @returns {AppliedTheme} */
-   #resolve() {
-      if (this.#preference === "system") {
-         return this.#systemQuery.matches ? "dark" : "light";
-      }
-      return this.#preference;
-   }
-   
-   #paint() {
-      document.documentElement.dataset.theme = this.#applied;
-   }
-   
-   /** Recalculate, repaint and announce. */
-   #update() {
-      this.#applied = this.#resolve();
-      this.#paint();
-      
-      /** @type {ThemeState} */
-      const state = { preference: this.#preference, applied: this.#applied };
-      bus.emit(THEME.CHANGED, state);
-   }
+	/** @type {ThemePreference} */
+	#preference = "system";
+
+	/** @type {AppliedTheme} */
+	#applied = "light";
+
+	#systemQuery = window.matchMedia(DARK_QUERY);
+
+	#started = false;
+
+	/**
+	 * Read the saved preference, apply it, and start following the OS.
+	 * Safe to call more than once.
+	 */
+	init() {
+		if (this.#started) return;
+		this.#started = true;
+
+		this.#preference = this.#readSaved();
+		this.#applied = this.#resolve();
+		this.#paint();
+
+		this.#systemQuery.addEventListener("change", () => {
+			if (this.#preference === "system") this.#update();
+		});
+	}
+
+	/** @returns {ThemePreference} */
+	get preference() {
+		return this.#preference;
+	}
+
+	/** @returns {AppliedTheme} */
+	get applied() {
+		return this.#applied;
+	}
+
+	/**
+	 * Change the preference, save it and apply it. Unknown values are ignored.
+	 * @param {ThemePreference} preference
+	 */
+	set(preference) {
+		if (!THEME_PREFERENCES.includes(preference)) return;
+		if (preference === this.#preference) return;
+
+		this.#preference = preference;
+		writeToLocalStorage(STORAGE_KEY, preference);
+		this.#update();
+	}
+
+	/** @returns {ThemePreference} The saved value, or "system" if missing or invalid. */
+	#readSaved() {
+		const saved = readFromLocalStorage(STORAGE_KEY);
+		return THEME_PREFERENCES.includes(saved) ? saved : "system";
+	}
+
+	/** @returns {AppliedTheme} */
+	#resolve() {
+		if (this.#preference === "system") {
+			return this.#systemQuery.matches ? "dark" : "light";
+		}
+		return this.#preference;
+	}
+
+	#paint() {
+		document.documentElement.dataset.theme = this.#applied;
+	}
+
+	/** Recalculate, repaint and announce. */
+	#update() {
+		this.#applied = this.#resolve();
+		this.#paint();
+
+		/** @type {ThemeState} */
+		const state = { preference: this.#preference, applied: this.#applied };
+		bus.emit(THEME.CHANGED, state);
+	}
 }
 
 export const themeManager = new ThemeManager();
