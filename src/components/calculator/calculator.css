@@ -1,0 +1,186 @@
+/**
+ * Calculator panel (exam screen).
+ * Location: src/components/calculator/calculator.css
+ *
+ * Mobile: bottom sheet. sm (640px) and up: floating panel in the bottom-right corner.
+ * Solid surface, not glass: digits must stay readable over question text.
+ * Uses tokens from src/styles/tokens.css only.
+ */
+
+.calc {
+	position: fixed;
+	inset: auto 0 0 0;
+	z-index: calc(var(--z-header) + 1);
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-4) var(--space-4)
+		calc(var(--space-4) + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--border);
+	border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+	background: var(--surface-solid);
+	color: var(--text-1);
+	user-select: none;
+	touch-action: manipulation; /* no double-tap zoom while mashing keys */
+	outline: none;
+}
+
+/* display: grid above would otherwise beat the hidden attribute. */
+.calc[hidden] {
+	display: none;
+}
+
+/* ---------- Header ---------- */
+
+.calc__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.calc__title {
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-3);
+}
+
+.calc__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--touch-target);
+	height: var(--touch-target);
+	margin: calc(var(--space-2) * -1);
+	border: none;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--text-2);
+	cursor: pointer;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.calc__close:hover {
+	background: var(--glass-bg-hover);
+	color: var(--text-1);
+}
+
+/* ---------- Display ---------- */
+
+.calc__display {
+	display: grid;
+	gap: var(--space-1);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.calc__expr {
+	min-height: 1.25em;
+	overflow-x: auto;
+	white-space: nowrap;
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+}
+
+.calc__main {
+	overflow-x: auto;
+	white-space: nowrap;
+	font-size: var(--fs-3xl);
+	font-weight: var(--fw-semibold);
+	line-height: var(--lh-tight);
+	color: var(--text-1);
+}
+
+/* Error text is a sentence, not a number: smaller, and in the danger colour. */
+.calc--error .calc__main {
+	font-size: var(--fs-lg);
+	color: var(--danger);
+}
+
+/* ---------- Keys ---------- */
+
+.calc__keys {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-2);
+}
+
+.calc__key {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--touch-target);
+	padding: 0;
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-medium);
+	cursor: pointer;
+	transition:
+		background-color var(--transition),
+		border-color var(--transition);
+}
+
+.calc__key:hover {
+	background: var(--glass-bg-hover);
+}
+
+.calc__key--wide {
+	grid-column: span 2;
+}
+
+/* Accent only where it means something: operators and the answer key. */
+.calc__key--op {
+	color: var(--accent);
+	font-weight: var(--fw-semibold);
+}
+
+.calc__key--fn {
+	color: var(--text-2);
+}
+
+.calc__key--equals {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--on-accent);
+	font-weight: var(--fw-semibold);
+}
+
+.calc__key--equals:hover {
+	background: var(--accent-hover);
+}
+
+.calc__key:focus-visible,
+.calc__close:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* sm: floating panel instead of a full-width sheet. */
+@media (min-width: 640px) {
+	.calc {
+		inset: auto var(--space-6) var(--space-6) auto;
+		width: 20rem;
+		padding-bottom: var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.calc__key,
+	.calc__close {
+		transition: none;
+	}
+}

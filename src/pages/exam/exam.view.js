@@ -10,32 +10,32 @@
  *
  * Knows about the DOM, nothing about Supabase or the store.
  */
-import { escapeHtml } from '@src/utils/dom/escape-html.js';
-import { formatClock, examTotals, paletteLabel } from './exam.helpers.js';
+import { escapeHtml } from "@src/utils/dom/escape-html.js";
+import { formatClock, examTotals, paletteLabel } from "./exam.helpers.js";
 
 /** @typedef {import('@src/services/api/exam.service.js').ExamQuestion} ExamQuestion */
 
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 /** @param {import('@src/services/api/exam.service.js').ExamOption} option @param {boolean} checked */
 const optionRow = (option, checked) => `
   <label class="exam__option">
     <input class="exam__input" type="radio" name="answer"
-      value="${escapeHtml(option.id)}" ${checked ? 'checked' : ''} />
+      value="${escapeHtml(option.id)}" ${checked ? "checked" : ""} />
     <span class="exam__letter" aria-hidden="true">${escapeHtml(option.label)}</span>
     <span class="exam__option-text">
       <span class="exam__sr">Option ${escapeHtml(option.label)}: </span>${escapeHtml(option.content)}
       ${
 				option.imageUrl
 					? `<img class="exam__image" src="${escapeHtml(option.imageUrl)}" alt="" loading="lazy" />`
-					: ''
+					: ""
 			}
     </span>
   </label>`;
 
 export function ExamView() {
-	const el = document.createElement('div');
-	el.className = 'exam';
+	const el = document.createElement("div");
+	el.className = "exam";
 
 	const find = (selector) => el.querySelector(selector);
 
@@ -43,12 +43,15 @@ export function ExamView() {
 	const renderShell = ({ title }) => {
 		el.innerHTML = `
       <header class="exam__top">
-        <p class="exam__title">${escapeHtml(title)}</p>
-        <p class="exam__timer" role="timer" aria-label="Time left" data-timer>
-          <i class="bi bi-clock" aria-hidden="true"></i>
-          <span data-time>--:--</span>
-        </p>
-        <button type="button" class="btn btn--primary" data-submit>Submit</button>
+			<p class="exam__title">${escapeHtml(title)}</p>
+			<p class="exam__timer" role="timer" aria-label="Time left" data-timer>
+				<i class="bi bi-clock" aria-hidden="true"></i>
+				<span data-time>--:--</span>
+			</p>
+			<button type="button" class="..." data-calc-toggle aria-label="Calculator">
+				<i class="bi bi-calculator" aria-hidden="true"></i>
+			</button>
+        	<button type="button" class="btn btn--primary" data-submit>Submit</button>
       </header>
 
       <nav class="exam__tabs" aria-label="Subjects" data-tabs></nav>
@@ -101,7 +104,7 @@ export function ExamView() {
 
 	/** @param {{ status: 'empty' } | { status: 'ready', title: string }} state */
 	const setState = (state) => {
-		if (state.status === 'empty') renderEmpty();
+		if (state.status === "empty") renderEmpty();
 		else renderShell(state);
 	};
 
@@ -110,29 +113,36 @@ export function ExamView() {
 	 * @param {{ question: ExamQuestion, index: number, total: number,
 	 *   subjectName: string, isFirst: boolean, isLast: boolean }} data
 	 */
-	const showQuestion = ({ question, index, total, subjectName, isFirst, isLast }) => {
+	const showQuestion = ({
+		question,
+		index,
+		total,
+		subjectName,
+		isFirst,
+		isLast,
+	}) => {
 		// Plain text for now. LaTeX questions show their source until a renderer is added.
-		find('[data-question]').innerHTML = `
+		find("[data-question]").innerHTML = `
       <p class="exam__meta">
-        ${escapeHtml(subjectName)} · Question ${index + 1} of ${total} · ${plural(question.marks, 'mark')}
+        ${escapeHtml(subjectName)} · Question ${index + 1} of ${total} · ${plural(question.marks, "mark")}
       </p>
       <div class="exam__body">${escapeHtml(question.body)}</div>
       ${
 				question.imageUrl
 					? `<img class="exam__image" src="${escapeHtml(question.imageUrl)}"
               alt="Diagram for question ${index + 1}" loading="lazy" />`
-					: ''
+					: ""
 			}
       <fieldset class="exam__options">
         <legend class="exam__sr">Choose an answer</legend>
-        ${question.options.map((o) => optionRow(o, o.id === question.selectedOptionId)).join('')}
+        ${question.options.map((o) => optionRow(o, o.id === question.selectedOptionId)).join("")}
       </fieldset>
-      <button type="button" class="exam__clear" data-clear ${question.selectedOptionId ? '' : 'hidden'}>
+      <button type="button" class="exam__clear" data-clear ${question.selectedOptionId ? "" : "hidden"}>
         Clear answer
       </button>`;
 
-		find('[data-prev]').disabled = isFirst;
-		find('[data-next]').disabled = isLast;
+		find("[data-prev]").disabled = isFirst;
+		find("[data-next]").disabled = isLast;
 	};
 
 	/**
@@ -141,39 +151,42 @@ export function ExamView() {
 	 *   subjectIndex: number, questions: ExamQuestion[], questionIndex: number }} data
 	 */
 	const showStatus = ({ progress, subjectIndex, questions, questionIndex }) => {
-		find('[data-tabs]').innerHTML = progress
+		find("[data-tabs]").innerHTML = progress
 			.map(
 				(subject, i) => `
           <button type="button" class="exam__tab" data-subject-index="${i}"
-            ${i === subjectIndex ? 'aria-current="true"' : ''}>
+            ${i === subjectIndex ? 'aria-current="true"' : ""}>
             <span>${escapeHtml(subject.subjectName)}</span>
             <span class="exam__tab-count">${subject.answered}/${subject.total}</span>
           </button>`,
 			)
-			.join('');
+			.join("");
 
-		find('[data-palette]').innerHTML = questions
+		find("[data-palette]").innerHTML = questions
 			.map((q, i) => {
 				const classes = [
-					'exam__cell',
-					q.selectedOptionId && 'is-answered',
-					q.isFlagged && 'is-flagged',
-					i === questionIndex && 'is-current',
+					"exam__cell",
+					q.selectedOptionId && "is-answered",
+					q.isFlagged && "is-flagged",
+					i === questionIndex && "is-current",
 				]
 					.filter(Boolean)
-					.join(' ');
+					.join(" ");
 
 				return `<button type="button" class="${classes}" data-question-index="${i}"
           aria-label="${paletteLabel(i + 1, q)}"
-          ${i === questionIndex ? 'aria-current="true"' : ''}>${i + 1}</button>`;
+          ${i === questionIndex ? 'aria-current="true"' : ""}>${i + 1}</button>`;
 			})
-			.join('');
+			.join("");
 
 		const current = questions[questionIndex];
-		const flag = find('[data-flag]');
-		flag.setAttribute('aria-pressed', String(current.isFlagged));
-		flag.querySelector('i').className = `bi ${current.isFlagged ? 'bi-flag-fill' : 'bi-flag'}`;
-		flag.querySelector('span').textContent = current.isFlagged ? 'Flagged' : 'Flag';
+		const flag = find("[data-flag]");
+		flag.setAttribute("aria-pressed", String(current.isFlagged));
+		flag.querySelector("i").className =
+			`bi ${current.isFlagged ? "bi-flag-fill" : "bi-flag"}`;
+		flag.querySelector("span").textContent = current.isFlagged
+			? "Flagged"
+			: "Flag";
 	};
 
 	/**
@@ -185,54 +198,56 @@ export function ExamView() {
 		for (const input of el.querySelectorAll('input[name="answer"]')) {
 			input.checked = input.value === optionId;
 		}
-		const clear = find('[data-clear]');
+		const clear = find("[data-clear]");
 		if (clear) clear.hidden = !optionId;
 	};
 
 	/** @param {number} ms @param {boolean} low */
 	const setTimer = (ms, low) => {
-		const timer = find('[data-timer]');
+		const timer = find("[data-timer]");
 		if (!timer) return;
-		find('[data-time]').textContent = formatClock(ms);
-		timer.classList.toggle('is-low', low);
+		find("[data-time]").textContent = formatClock(ms);
+		timer.classList.toggle("is-low", low);
 	};
 
 	/** @param {Array<{ subjectName: string, answered: number, flagged: number, total: number }>} progress */
 	const openConfirm = (progress) => {
 		const totals = examTotals(progress);
 
-		find('[data-dialog-body]').innerHTML = `
+		find("[data-dialog-body]").innerHTML = `
       <ul class="exam__summary">
         ${progress
 					.map(
 						(s) => `
           <li>
             <span>${escapeHtml(s.subjectName)}</span>
-            <span>${s.answered}/${s.total}${s.flagged ? ` · ${s.flagged} flagged` : ''}</span>
+            <span>${s.answered}/${s.total}${s.flagged ? ` · ${s.flagged} flagged` : ""}</span>
           </li>`,
 					)
-					.join('')}
+					.join("")}
       </ul>
       <p class="exam__warning">
         ${
 					totals.unanswered
-						? `You have <strong>${plural(totals.unanswered, 'unanswered question')}</strong>. `
-						: 'Every question is answered. '
+						? `You have <strong>${plural(totals.unanswered, "unanswered question")}</strong>. `
+						: "Every question is answered. "
 				}You can't change your answers after submitting.
       </p>`;
 
-		find('[data-dialog]').showModal();
+		find("[data-dialog]").showModal();
 	};
 
-	const closeConfirm = () => find('[data-dialog]')?.close();
+	const closeConfirm = () => find("[data-dialog]")?.close();
 
 	/** @param {boolean} on */
 	const setSubmitting = (on) => {
-		for (const button of el.querySelectorAll('[data-submit], [data-confirm-submit]')) {
+		for (const button of el.querySelectorAll(
+			"[data-submit], [data-confirm-submit]",
+		)) {
 			button.disabled = on;
 		}
-		const confirm = find('[data-confirm-submit]');
-		if (confirm) confirm.textContent = on ? 'Submitting…' : 'Submit exam';
+		const confirm = find("[data-confirm-submit]");
+		if (confirm) confirm.textContent = on ? "Submitting…" : "Submit exam";
 	};
 
 	return {

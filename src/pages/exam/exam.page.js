@@ -13,6 +13,7 @@
 import "./exam.styles.css";
 import { router } from "@src/router/router.js";
 import { toast } from "@src/components/toast/toast.js";
+import { createCalculator } from "@src/components/calculator/calculator.js";
 import store from "@src/store/app.store.js";
 import {
 	loadExam,
@@ -32,6 +33,10 @@ import { LOW_TIME_MS } from "./exam.helpers.js";
  */
 export default async function ExamPage({ onDestroy }) {
 	const view = ExamView();
+
+	// Created up here so submit() below can close it. It adds no document or
+	// window listeners, so there is nothing to clean up in onDestroy.
+	const calculator = createCalculator();
 
 	let destroyed = false;
 	let submitting = false;
@@ -78,6 +83,7 @@ export default async function ExamPage({ onDestroy }) {
 
 		submitting = true;
 		stopTimer();
+		calculator.close();
 		view.setSubmitting(true);
 
 		const sessionId = store.session.id;
@@ -186,7 +192,12 @@ export default async function ExamPage({ onDestroy }) {
 			if (error) toast({ message: error, type: "error", id: "save-failed" });
 		},
 
-		onOpenSubmit: () => view.openConfirm(store.progress),
+		onToggleCalculator: calculator.toggle,
+
+		onOpenSubmit: () => {
+			calculator.close(); // never leave it sitting on top of the confirm dialog
+			view.openConfirm(store.progress);
+		},
 		onCancelSubmit: () => view.closeConfirm(),
 		onConfirmSubmit: () => submit(),
 	};
@@ -200,6 +211,7 @@ export default async function ExamPage({ onDestroy }) {
 	}
 
 	view.setState({ status: "ready", title: examTitle(store.session.examType) });
+	view.el.append(calculator.el);
 	paintQuestion();
 
 	tick(); // draw the clock now (and submit straight away if time already ran out)
