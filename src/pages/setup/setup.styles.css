@@ -160,7 +160,9 @@
 	border-radius: var(--radius-lg);
 	border: 1px solid var(--glass-border);
 	background: var(--glass-bg);
-	transition: background-color var(--transition), border-color var(--transition);
+	transition:
+		background-color var(--transition),
+		border-color var(--transition);
 }
 
 .setup__exam-name {
@@ -212,13 +214,16 @@
 	color: var(--text-1);
 	font-size: var(--fs-sm);
 	font-weight: var(--fw-medium);
-	transition: background-color var(--transition), border-color var(--transition);
+	flex-wrap: wrap;
+	transition:
+		background-color var(--transition),
+		border-color var(--transition);
 }
 
 .setup__card-name {
-	flex: 1;
+	flex: 1 1 6rem;
 	min-width: 0;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 
 .setup__card .bi {
@@ -309,11 +314,14 @@
 	padding: var(--space-3) var(--setup-gutter);
 	background: var(--glass-bg);
 	border-top: 1px solid var(--glass-border);
-	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	-webkit-backdrop-filter: blur(var(--glass-blur))
+		saturate(var(--glass-saturate));
 	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports not (
+	(backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
 	.setup__bar {
 		background: var(--surface-solid);
 	}
