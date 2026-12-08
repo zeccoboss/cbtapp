@@ -12,6 +12,9 @@
  *
  * The active exam is mirrored to localStorage on every change, so a refresh
  * or dropped connection doesn't lose progress.
+ *
+ * Every answer or flag is also marked "unsent" until the page confirms the
+ * server has it (markSent), so a failed save can be retried later.
  */
 import { bus } from "@src/core/event-bus.js";
 import { EXAM } from "@src/core/event-names.js";
@@ -71,6 +74,9 @@ class AppStore {
 	 * @type {Map<string, { attempt: SubjectAttempt, question: ExamQuestion }>}
 	 */
 	#questionIndex = new Map();
+
+	/** Ids of questions whose latest answer/flag the server hasn't confirmed. */
+	#unsent = new Set();
 
 	// ── Setup ──────────────────────────────────────────────────────────────
 
@@ -161,14 +167,60 @@ class AppStore {
 	}
 
 	/**
+	 * What still has to reach the server, with the latest values.
+	 * @returns {Array<{ attemptId: string, questionId: string, optionId: string|null, flagged: boolean }>}
+	 */
+	get unsentChanges() {
+		return [...this.#unsent].flatMap((questionId) => {
+			const found = this.#questionIndex.get(questionId);
+			if (!found) return [];
+			return {
+				attemptId: found.attempt.id,
+				questionId,
+				optionId: found.question.selectedOptionId,
+				flagged: found.question.isFlagged,
+			};
+		});
+	}
+
+	/**
+	 * Call after the server accepts a change. If the student changed that
+	 * question again while it was being sent, it stays unsent.
+	 * @param {{ questionId: string, optionId: string|null, flagged: boolean }} change
+	 */
+	markSent({ questionId, optionId, flagged }) {
+		const question = this.#questionIndex.get(questionId)?.question;
+		if (
+			question?.selectedOptionId !== optionId ||
+			question?.isFlagged !== flagged
+		)
+			return;
+		this.#unsent.delete(questionId);
+		this.#persist();
+	}
+
+	/**
 	 * Puts a freshly loaded exam (from loadExam()) into the store.
 	 * @param {ExamSession} session
 	 */
 	startSession(session) {
+		// Reloading the same exam must not wipe answers the server never got.
+		const pending = this.#session?.id === session.id ? this.unsentChanges : [];
+
 		this.#session = session;
 		this.#position = startPosition();
 		this.#results = null;
 		this.#rebuildIndex();
+
+		this.#unsent.clear();
+		for (const { questionId, optionId, flagged } of pending) {
+			const question = this.#questionIndex.get(questionId)?.question;
+			if (!question) continue;
+			question.selectedOptionId = optionId;
+			question.isFlagged = flagged;
+			this.#unsent.add(questionId);
+		}
+
 		this.#persist();
 		bus.emit(EXAM.STARTED, { sessionId: session.id });
 	}
@@ -216,6 +268,7 @@ class AppStore {
 		}
 
 		question.selectedOptionId = optionId;
+		this.#unsent.add(questionId);
 		this.#persist();
 		bus.emit(EXAM.ANSWER_SAVED, { questionId, optionId });
 
@@ -233,6 +286,7 @@ class AppStore {
 
 		const { attempt, question } = found;
 		question.isFlagged = !question.isFlagged;
+		this.#unsent.add(questionId);
 		this.#persist();
 		bus.emit(EXAM.QUESTION_FLAGGED, {
 			questionId,
@@ -250,6 +304,7 @@ class AppStore {
 		if (!this.#session) return;
 		this.#session.status = "submitted";
 		this.#session.submittedAt = new Date().toISOString();
+		this.#unsent.clear();
 		removeFromLocalStorage(SESSION_KEY);
 		bus.emit(EXAM.SUBMITTED, { sessionId: this.#session.id });
 	}
@@ -258,6 +313,7 @@ class AppStore {
 		this.#session = null;
 		this.#position = startPosition();
 		this.#questionIndex.clear();
+		this.#unsent.clear();
 		removeFromLocalStorage(SESSION_KEY);
 	}
 
@@ -299,6 +355,7 @@ class AppStore {
 		this.#session = saved.session;
 		this.#position = saved.position ?? startPosition();
 		this.#rebuildIndex();
+		this.#unsent = new Set(saved.unsent ?? []);
 		return true;
 	}
 
@@ -329,6 +386,7 @@ class AppStore {
 			writeToLocalStorage(SESSION_KEY, {
 				session: this.#session,
 				position: this.#position,
+				unsent: [...this.#unsent],
 			});
 		}
 	}

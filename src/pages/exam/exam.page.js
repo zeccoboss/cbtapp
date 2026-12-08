@@ -5,7 +5,9 @@
  * Every change follows the AppStore pattern:
  *   const change = store.selectAnswer(id, option); // 1. UI + localStorage, instantly
  *   await saveAnswer(change);                      // 2. the database
- * so a dropped connection never loses an answer on this device.
+ * so a dropped connection never loses an answer on this device. Anything the
+ * server didn't get is retried by sync(): on the next change, every 15s, when
+ * the browser is back online, and before submitting.
  *
  * The clock is the server's: endsAt = started_at + duration, so a refresh
  * or a closed tab doesn't give anyone extra time.
@@ -43,6 +45,8 @@ export default async function ExamPage({ onDestroy }) {
 	let submitting = false;
 	let warned = false;
 	let timerId = null;
+	let syncing = null;
+	let ticks = 0;
 
 	// ── Drawing ────────────────────────────────────────────────────────────
 
@@ -74,6 +78,42 @@ export default async function ExamPage({ onDestroy }) {
 		paintStatus();
 	};
 
+	// ── Sync ───────────────────────────────────────────────────────────────
+
+	/** Sends unsent changes one at a time, stopping at the first failure. */
+	const sendUnsent = async () => {
+		while (store.hasActiveSession) {
+			const [change] = store.unsentChanges;
+			if (!change) break;
+
+			const saved = await saveAnswer(change);
+			if (saved.error) return saved;
+			const flagged = await setFlag(change);
+			if (flagged.error) return flagged;
+
+			store.markSent(change);
+		}
+		return { error: null };
+	};
+
+	/** Only one send runs at a time; extra callers wait for the same one. */
+	const sync = () => {
+		syncing ??= sendUnsent().finally(() => {
+			syncing = null;
+		});
+		return syncing;
+	};
+
+	const syncAndWarn = async () => {
+		const { error } = await sync();
+		if (error)
+			toast({
+				message: "Not sent yet. Saved on this device, we'll retry.",
+				type: "warning",
+				id: "save-failed",
+			});
+	};
+
 	// ── Timer and submit ───────────────────────────────────────────────────
 
 	const stopTimer = () => clearInterval(timerId);
@@ -88,18 +128,35 @@ export default async function ExamPage({ onDestroy }) {
 		view.setSubmitting(true);
 
 		const sessionId = store.session.id;
-		const { error } = await submitExam(sessionId);
 
-		if (error) {
-			// Stay on the page with Submit enabled, so they can retry (e.g. back online).
-			// The timer stays stopped: retrying every second would flood the server.
+		// Stay on the page with Submit enabled, so they can retry (e.g. back online).
+		const giveUp = (message) => {
 			submitting = false;
 			view.setSubmitting(false);
-			toast({
-				message: `Couldn't submit: ${error}`,
-				type: "error",
-				id: "submit-failed",
-			});
+			// Restart the clock if there's time left. At zero it stays stopped,
+			// so we don't hit the server every second.
+			if (!destroyed && store.timeRemainingMs > 0)
+				timerId = setInterval(tick, 1000);
+			toast({ message, type: "error", id: "submit-failed" });
+		};
+
+		// Marking happens on the server, so answers must get there first.
+		const { error: syncError } = await sync();
+		if (syncError) {
+			// Carry on only if the server is reachable and retrying can't help:
+			// already submitted elsewhere, or time is up.
+			const { data } = await loadExam(sessionId);
+			const pointless =
+				data?.status === "submitted" || store.timeRemainingMs === 0;
+			if (!data || !pointless) {
+				giveUp("Some answers haven't been sent. Check your connection.");
+				return;
+			}
+		}
+
+		const { error } = await submitExam(sessionId);
+		if (error) {
+			giveUp(`Couldn't submit: ${error}`);
 			return;
 		}
 
@@ -122,6 +179,7 @@ export default async function ExamPage({ onDestroy }) {
 			toast({ message: "Five minutes left.", type: "warning", id: "time-low" });
 		}
 		if (ms === 0) submit({ auto: true });
+		else if (++ticks % 15 === 0) syncAndWarn();
 	};
 
 	// ── Answers and navigation ─────────────────────────────────────────────
@@ -133,10 +191,7 @@ export default async function ExamPage({ onDestroy }) {
 
 		view.setAnswer(optionId);
 		paintStatus();
-
-		const { error } = await saveAnswer(change);
-		// Still kept on this device (localStorage); only the server copy failed.
-		if (error) toast({ message: error, type: "error", id: "save-failed" });
+		await syncAndWarn();
 	};
 
 	/** Next question, rolling over into the next subject at the end of one. */
@@ -188,9 +243,7 @@ export default async function ExamPage({ onDestroy }) {
 			const change = store.toggleFlag(store.currentQuestion.id);
 			if (!change) return;
 			paintStatus();
-
-			const { error } = await setFlag(change);
-			if (error) toast({ message: error, type: "error", id: "save-failed" });
+			await syncAndWarn();
 		},
 
 		onToggleCalculator: calculator.toggle,
@@ -223,6 +276,14 @@ export default async function ExamPage({ onDestroy }) {
 	timerId = setInterval(tick, 1000);
 
 	onDestroy(examEvents(view.el, handlers));
+
+	const onOnline = () => {
+		if (store.timeRemainingMs === 0) submit({ auto: true });
+		else syncAndWarn();
+	};
+	window.addEventListener("online", onOnline);
+	onDestroy(() => window.removeEventListener("online", onOnline));
+	syncAndWarn(); // anything left over from before a refresh
 	onDestroy(() => {
 		destroyed = true;
 		stopTimer();
