@@ -8,22 +8,23 @@
  *
  * Knows about the DOM, nothing about Supabase or the store.
  */
-import { escapeHtml } from '@src/utils/dom/escape-html.js';
-import { verdict } from './results.helpers.js';
+import { escapeHtml } from "@src/utils/dom/escape-html.js";
+import { contentToHtml, mathToHtml } from "@src/utils/dom/render-math.js";
+import { verdict } from "./results.helpers.js";
 
 /** @typedef {import('@src/services/api/exam.service.js').ExamQuestion} ExamQuestion */
 /** @typedef {ReturnType<typeof import('./results.helpers.js').buildSummary>} Summary */
 
 const VERDICTS = {
-	correct: { icon: 'bi-check-circle-fill', text: 'Correct' },
-	wrong: { icon: 'bi-x-circle-fill', text: 'Wrong' },
-	skipped: { icon: 'bi-dash-circle', text: 'Not answered' },
+	correct: { icon: "bi-check-circle-fill", text: "Correct" },
+	wrong: { icon: "bi-x-circle-fill", text: "Wrong" },
+	skipped: { icon: "bi-dash-circle", text: "Not answered" },
 };
 
 const FILTERS = [
-	{ value: 'all', label: 'All' },
-	{ value: 'wrong', label: 'Wrong' },
-	{ value: 'skipped', label: 'Not answered' },
+	{ value: "all", label: "All" },
+	{ value: "wrong", label: "Wrong" },
+	{ value: "skipped", label: "Not answered" },
 ];
 
 // ── Small templates ─────────────────────────────────────────────────────────
@@ -45,25 +46,29 @@ const subjectRow = (subject) => `
 const optionRow = (question) => (option) => {
 	const isAnswer = option.id === question.correctOptionId;
 	const isPick = option.id === question.selectedOptionId;
-	const classes = ['results__option', isAnswer && 'is-answer', isPick && !isAnswer && 'is-wrong-pick']
+	const classes = [
+		"results__option",
+		isAnswer && "is-answer",
+		isPick && !isAnswer && "is-wrong-pick",
+	]
 		.filter(Boolean)
-		.join(' ');
+		.join(" ");
 
 	const tag = isAnswer
-		? `<span class="results__tag results__tag--answer">${isPick ? 'Your answer · Correct' : 'Correct answer'}</span>`
+		? `<span class="results__tag results__tag--answer">${isPick ? "Your answer · Correct" : "Correct answer"}</span>`
 		: isPick
 			? '<span class="results__tag results__tag--wrong">Your answer</span>'
-			: '';
+			: "";
 
 	return `
     <li class="${classes}">
       <span class="results__letter" aria-hidden="true">${escapeHtml(option.label)}</span>
       <span class="results__option-text">
-        <span class="results__sr">Option ${escapeHtml(option.label)}: </span>${escapeHtml(option.content)}
+        <span class="results__sr">Option ${escapeHtml(option.label)}: </span>${contentToHtml(option.content, option.contentFormat)}
         ${
 					option.imageUrl
 						? `<img class="results__image" src="${escapeHtml(option.imageUrl)}" alt="" loading="lazy" />`
-						: ''
+						: ""
 				}
       </span>
       ${tag}
@@ -83,23 +88,23 @@ const reviewCard = (question) => {
           <i class="bi ${icon}" aria-hidden="true"></i>${text}
         </span>
       </header>
-      <div class="results__body">${escapeHtml(question.body)}</div>
+      <div class="results__body">${contentToHtml(question.body, question.bodyFormat)}</div>
       ${
 				question.imageUrl
 					? `<img class="results__image" src="${escapeHtml(question.imageUrl)}"
               alt="Diagram for question ${question.number}" loading="lazy" />`
-					: ''
+					: ""
 			}
       <ul class="results__options">
-        ${question.options.map(optionRow(question)).join('')}
+        ${question.options.map(optionRow(question)).join("")}
       </ul>
       ${
 				question.explanation
 					? `<div class="results__explanation">
               <p class="results__explanation-title">Explanation</p>
-              <p>${escapeHtml(question.explanation)}</p>
+              <p>${mathToHtml(question.explanation)}</p>
             </div>`
-					: ''
+					: ""
 			}
     </article>`;
 };
@@ -114,8 +119,8 @@ const SKELETON = `
 // ── View ────────────────────────────────────────────────────────────────────
 
 export function ResultsView() {
-	const el = document.createElement('section');
-	el.className = 'results';
+	const el = document.createElement("section");
+	el.className = "results";
 
 	const find = (selector) => el.querySelector(selector);
 
@@ -130,7 +135,7 @@ export function ResultsView() {
 		el.innerHTML = `
       <header class="results__header">
         <h1>Your results</h1>
-        <p>${escapeHtml(summary.title)}${summary.date ? ` · ${escapeHtml(summary.date)}` : ''}</p>
+        <p>${escapeHtml(summary.title)}${summary.date ? ` · ${escapeHtml(summary.date)}` : ""}</p>
       </header>
 
       <div class="results__overview">
@@ -139,7 +144,7 @@ export function ResultsView() {
           <p class="results__score-note">${summary.correct} of ${summary.total} questions correct</p>
         </div>
         <ul class="results__subjects">
-          ${summary.subjects.map(subjectRow).join('')}
+          ${summary.subjects.map(subjectRow).join("")}
         </ul>
       </div>
 
@@ -174,10 +179,10 @@ export function ResultsView() {
 	 *   | { status: 'ready', summary: Summary }} state
 	 */
 	const setState = (state) => {
-		el.setAttribute('aria-busy', String(state.status === 'loading'));
+		el.setAttribute("aria-busy", String(state.status === "loading"));
 
-		if (state.status === 'loading') el.innerHTML = SKELETON;
-		else if (state.status === 'error') renderError(state.message);
+		if (state.status === "loading") el.innerHTML = SKELETON;
+		else if (state.status === "error") renderError(state.message);
 		else renderReady(state.summary);
 	};
 
@@ -186,26 +191,34 @@ export function ResultsView() {
 	 * @param {{ subjectNames: string[], subjectIndex: number,
 	 *   filter: string, counts: Record<string, number>, questions: ExamQuestion[] }} data
 	 */
-	const showReview = ({ subjectNames, subjectIndex, filter, counts, questions }) => {
-		find('[data-tabs]').innerHTML = subjectNames
+	const showReview = ({
+		subjectNames,
+		subjectIndex,
+		filter,
+		counts,
+		questions,
+	}) => {
+		find("[data-tabs]").innerHTML = subjectNames
 			.map(
 				(name, i) => `
           <button type="button" class="results__tab" data-subject-index="${i}"
-            ${i === subjectIndex ? 'aria-current="true"' : ''}>${escapeHtml(name)}</button>`,
+            ${i === subjectIndex ? 'aria-current="true"' : ""}>${escapeHtml(name)}</button>`,
 			)
-			.join('');
+			.join("");
 
-		find('[data-filters]').innerHTML = FILTERS.map(
+		find("[data-filters]").innerHTML = FILTERS.map(
 			({ value, label }) => `
         <button type="button" class="results__filter" data-filter="${value}"
           aria-pressed="${value === filter}">${label} (${counts[value]})</button>`,
-		).join('');
+		).join("");
 
 		const emptyText =
-			filter === 'wrong' ? 'No wrong answers in this subject.' : 'Nothing to show here.';
+			filter === "wrong"
+				? "No wrong answers in this subject."
+				: "Nothing to show here.";
 
-		find('[data-review]').innerHTML = questions.length
-			? questions.map(reviewCard).join('')
+		find("[data-review]").innerHTML = questions.length
+			? questions.map(reviewCard).join("")
 			: `<p class="results__empty">${emptyText}</p>`;
 	};
 

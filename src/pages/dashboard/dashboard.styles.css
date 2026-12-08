@@ -1,0 +1,310 @@
+/**
+ * Student dashboard.
+ * Location: src/pages/dashboard/dashboard.styles.css
+ * Tokens from src/styles/tokens.css only.
+ */
+
+.dash {
+	display: grid;
+	gap: var(--space-6);
+	align-content: start;
+	width: 100%;
+	max-width: 72rem;
+	margin-inline: auto;
+	padding: var(--space-4);
+}
+
+.dash__header h1 {
+	margin: 0;
+}
+
+.dash__header p {
+	margin: var(--space-1) 0 0;
+	color: var(--text-2);
+}
+
+.dash__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- Continue banner ---------- */
+
+.dash__continue {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--accent);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	text-decoration: none;
+}
+
+.dash__continue i {
+	color: var(--accent);
+	font-size: var(--fs-lg);
+}
+
+.dash__continue span {
+	flex: 1;
+}
+
+.dash__continue strong {
+	color: var(--accent);
+}
+
+/* ---------- Headline numbers ---------- */
+
+.dash__stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dash__stat {
+	display: grid;
+	gap: var(--space-1);
+	padding: var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+}
+
+.dash__stat-value {
+	font-size: var(--fs-3xl);
+	font-weight: var(--fw-semibold);
+	line-height: var(--lh-tight);
+	font-variant-numeric: tabular-nums;
+}
+
+.dash__stat-label {
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+}
+
+/* ---------- Two columns: recent exams, subject averages ---------- */
+
+.dash__columns {
+	display: grid;
+	gap: var(--space-6);
+	align-items: start;
+}
+
+@media (min-width: 900px) {
+	.dash__columns {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.dash__section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-bottom: var(--space-3);
+}
+
+.dash__section-head h2 {
+	margin: 0;
+	font-size: var(--fs-lg);
+}
+
+.dash__link {
+	font-size: var(--fs-sm);
+	color: var(--accent);
+}
+
+.dash__hint {
+	margin: calc(var(--space-2) * -1) 0 var(--space-3);
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+}
+
+.dash__list {
+	display: grid;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ---------- Recent exam row ---------- */
+
+.dash__exam {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	min-height: var(--touch-target);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	text-decoration: none;
+	transition: background-color var(--transition);
+}
+
+.dash__exam:hover {
+	background: var(--glass-bg-hover);
+}
+
+.dash__exam-main {
+	display: grid;
+	gap: var(--space-1);
+	min-width: 0;
+}
+
+.dash__exam-title {
+	font-weight: var(--fw-medium);
+}
+
+.dash__exam-meta {
+	font-size: var(--fs-sm);
+	color: var(--text-3);
+	overflow-wrap: break-word;
+}
+
+.dash__exam-score {
+	flex: none;
+	font-size: var(--fs-lg);
+	font-weight: var(--fw-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.dash__exam-score span {
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-regular, 400);
+	color: var(--text-3);
+}
+
+/* ---------- Subject average row ---------- */
+
+.dash__subject {
+	display: grid;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+}
+
+.dash__subject-head {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.dash__subject-score {
+	font-weight: var(--fw-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.dash__bar {
+	height: 0.5rem;
+	overflow: hidden;
+	border-radius: var(--radius-pill);
+	background: var(--glass-border);
+}
+
+.dash__bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--accent);
+}
+
+.dash__subject-meta {
+	margin: 0;
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+/* ---------- Empty / error ---------- */
+
+.dash__empty {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-3);
+	padding: var(--space-8, 2rem) var(--space-4);
+	text-align: center;
+	color: var(--text-2);
+}
+
+.dash__empty i {
+	font-size: var(--fs-3xl);
+	color: var(--text-3);
+}
+
+.dash__empty p {
+	margin: 0;
+}
+
+/* ---------- Loading ---------- */
+
+.dash__skeleton {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.dash__bone {
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	animation: dash-pulse 1.4s ease-in-out infinite;
+}
+
+.dash__bone--stats {
+	height: 6rem;
+}
+
+.dash__bone--row {
+	height: 4rem;
+}
+
+@media (min-width: 640px) {
+	.dash {
+		padding: var(--space-6);
+	}
+}
+
+@media (max-width: 479px) {
+	.dash__stats {
+		gap: var(--space-2);
+	}
+
+	.dash__stat {
+		padding: var(--space-3);
+	}
+
+	.dash__stat-value {
+		font-size: var(--fs-xl, 1.5rem);
+	}
+
+	.dash__stat-label {
+		font-size: var(--fs-xs);
+	}
+}
+
+@keyframes dash-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dash__bone {
+		animation: none;
+	}
+
+	.dash__exam {
+		transition: none;
+	}
+}

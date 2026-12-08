@@ -1,0 +1,198 @@
+/** Question list. Location: src/pages/admin-questions/admin-questions.styles.css */
+
+.aq {
+	display: grid;
+	gap: var(--space-5);
+	max-width: var(--content-max);
+	margin-inline: auto;
+}
+
+/* ── Header ── */
+.aq__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.aq__header h1 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+}
+
+.aq__header p {
+	margin: 0;
+	color: var(--text-2);
+}
+
+/* ── Buttons (page-scoped; accent only on the one primary action) ── */
+.aq__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium, 500);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background var(--transition);
+}
+
+.aq__btn:hover:not(:disabled) {
+	background: var(--glass-hover);
+}
+
+.aq__btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.aq__btn--primary {
+	border-color: transparent;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.aq__btn--primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+/* ── Filters ── */
+.aq__filters {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.aq__filters select,
+.aq__filters input {
+	width: 100%;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border: 1px solid var(--input-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+}
+
+@media (min-width: 640px) {
+	.aq__filters {
+		grid-template-columns: 1fr 1fr 2fr;
+	}
+}
+
+/* ── List ── */
+.aq__list {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aq__list.is-loading {
+	opacity: 0.6;
+}
+
+.aq__row {
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+}
+
+.aq__row.is-retired .aq__text {
+	color: var(--text-3);
+}
+
+.aq__main {
+	display: grid;
+	gap: var(--space-2);
+	color: inherit;
+	text-decoration: none;
+	min-width: 0;
+}
+
+.aq__text {
+	color: var(--text-1);
+	line-height: var(--lh-base);
+	overflow-wrap: anywhere;
+}
+
+.aq__main:hover .aq__text {
+	text-decoration: underline;
+}
+
+.aq__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.aq__tag {
+	padding: 2px var(--space-2);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-xs);
+	color: var(--text-2);
+	text-transform: capitalize;
+}
+
+.aq__tag--retired {
+	border-color: var(--danger);
+	color: var(--danger);
+}
+
+.aq__used {
+	font-size: var(--fs-xs);
+	color: var(--text-3);
+}
+
+@media (min-width: 640px) {
+	.aq__row {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+}
+
+/* ── Notes (loading, empty, error) ── */
+.aq__note {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-3);
+	margin: 0;
+	padding: var(--space-5) 0;
+	color: var(--text-2);
+}
+
+.aq__note p {
+	margin: 0;
+}
+
+/* ── Pager ── */
+.aq__pager {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+}
+
+.aq__pager[hidden] {
+	display: none;
+}

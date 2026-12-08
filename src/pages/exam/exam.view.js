@@ -11,6 +11,7 @@
  * Knows about the DOM, nothing about Supabase or the store.
  */
 import { escapeHtml } from "@src/utils/dom/escape-html.js";
+import { contentToHtml } from "@src/utils/dom/render-math.js";
 import { formatClock, examTotals, paletteLabel } from "./exam.helpers.js";
 
 /** @typedef {import('@src/services/api/exam.service.js').ExamQuestion} ExamQuestion */
@@ -24,7 +25,7 @@ const optionRow = (option, checked) => `
       value="${escapeHtml(option.id)}" ${checked ? "checked" : ""} />
     <span class="exam__letter" aria-hidden="true">${escapeHtml(option.label)}</span>
     <span class="exam__option-text">
-      <span class="exam__sr">Option ${escapeHtml(option.label)}: </span>${escapeHtml(option.content)}
+      <span class="exam__sr">Option ${escapeHtml(option.label)}: </span>${contentToHtml(option.content, option.contentFormat)}
       ${
 				option.imageUrl
 					? `<img class="exam__image" src="${escapeHtml(option.imageUrl)}" alt="" loading="lazy" />`
@@ -43,15 +44,16 @@ export function ExamView() {
 	const renderShell = ({ title }) => {
 		el.innerHTML = `
       <header class="exam__top">
-			<p class="exam__title">${escapeHtml(title)}</p>
-			<p class="exam__timer" role="timer" aria-label="Time left" data-timer>
-				<i class="bi bi-clock" aria-hidden="true"></i>
-				<span data-time>--:--</span>
-			</p>
-			<button type="button" class="..." data-calc-toggle aria-label="Calculator">
-				<i class="bi bi-calculator" aria-hidden="true"></i>
-			</button>
-        	<button type="button" class="btn btn--primary" data-submit>Submit</button>
+        <p class="exam__title">${escapeHtml(title)}</p>
+        <p class="exam__timer" role="timer" aria-label="Time left" data-timer>
+          <i class="bi bi-clock" aria-hidden="true"></i>
+          <span data-time>--:--</span>
+        </p>
+        <button type="button" class="exam__icon-btn" data-calc-toggle
+          aria-label="Calculator" aria-haspopup="dialog">
+          <i class="bi bi-calculator" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn--primary" data-submit>Submit</button>
       </header>
 
       <nav class="exam__tabs" aria-label="Subjects" data-tabs></nav>
@@ -110,6 +112,7 @@ export function ExamView() {
 
 	/**
 	 * Draws the current question. Called on every navigation.
+	 * Body and options go through the maths renderer when their format is 'latex'.
 	 * @param {{ question: ExamQuestion, index: number, total: number,
 	 *   subjectName: string, isFirst: boolean, isLast: boolean }} data
 	 */
@@ -121,12 +124,11 @@ export function ExamView() {
 		isFirst,
 		isLast,
 	}) => {
-		// Plain text for now. LaTeX questions show their source until a renderer is added.
 		find("[data-question]").innerHTML = `
       <p class="exam__meta">
         ${escapeHtml(subjectName)} · Question ${index + 1} of ${total} · ${plural(question.marks, "mark")}
       </p>
-      <div class="exam__body">${escapeHtml(question.body)}</div>
+      <div class="exam__body">${contentToHtml(question.body, question.bodyFormat)}</div>
       ${
 				question.imageUrl
 					? `<img class="exam__image" src="${escapeHtml(question.imageUrl)}"

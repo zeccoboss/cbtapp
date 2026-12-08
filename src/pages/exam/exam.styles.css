@@ -321,6 +321,33 @@
 	outline-offset: 2px;
 }
 
+.exam__icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--touch-target);
+	height: var(--touch-target);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-pill);
+	background: var(--glass-bg);
+	color: var(--text-2);
+	font-size: var(--fs-lg);
+	cursor: pointer;
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.exam__icon-btn:hover {
+	background: var(--glass-bg-hover);
+	color: var(--text-1);
+}
+
+.exam__icon-btn:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
 .exam__key {
 	display: flex;
 	flex-wrap: wrap;

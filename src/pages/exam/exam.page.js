@@ -14,6 +14,7 @@ import "./exam.styles.css";
 import { router } from "@src/router/router.js";
 import { toast } from "@src/components/toast/toast.js";
 import { createCalculator } from "@src/components/calculator/calculator.js";
+import { loadMath } from "@src/utils/dom/render-math.js";
 import store from "@src/store/app.store.js";
 import {
 	loadExam,
@@ -209,6 +210,10 @@ export default async function ExamPage({ onDestroy }) {
 		view.setState({ status: "empty" });
 		return view.el;
 	}
+
+	// KaTeX loads on demand (never on the home page). If it fails, formulas
+	// show as plain "$...$" text and the exam still works.
+	await loadMath();
 
 	view.setState({ status: "ready", title: examTitle(store.session.examType) });
 	view.el.append(calculator.el);

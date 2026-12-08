@@ -66,6 +66,12 @@ button {
 	cursor: pointer;
 }
 
+.katex-display {
+	margin: var(--space-3) 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
 [hidden] {
 	display: none !important;
 }

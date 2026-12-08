@@ -121,4 +121,18 @@ export const routes = [
 		layout: "app",
 		load: () => import("@src/pages/admin/admin.page.js"),
 	},
+	{
+		path: "/dashboard",
+		name: "dashboard",
+		layout: "app",
+		access: "member",
+		load: () => import("@src/pages/dashboard/dashboard.page.js"),
+	},
+	{
+		path: "/admin/users",
+		name: "admin-users",
+		layout: "app",
+		access: "admin",
+		load: () => import("@src/pages/admin-users/admin-users.page.js"),
+	},
 ];

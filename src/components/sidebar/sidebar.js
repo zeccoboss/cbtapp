@@ -16,6 +16,12 @@ import { getCurrentUser, signOut } from "@src/services/api/auth.service.js";
 // Order = order on screen. Five items still fit the mobile bottom bar.
 const NAV_ITEMS = [
 	{
+		href: "/dashboard",
+		label: "Dashboard",
+		icon: "bi-grid-1x2",
+		minRole: "member",
+	},
+	{
 		href: "/subjects",
 		label: "Practice",
 		icon: "bi-journal-check",
@@ -30,10 +36,11 @@ const NAV_ITEMS = [
 	{ href: "/settings", label: "Settings", icon: "bi-gear", minRole: "member" },
 	{
 		href: "/admin",
-		label: "Dashboard",
+		label: "Admin",
 		icon: "bi-speedometer2",
 		minRole: "admin",
 	},
+	{ href: "/admin/users", label: "Users", icon: "bi-people", minRole: "admin" },
 ];
 
 /**

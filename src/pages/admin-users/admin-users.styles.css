@@ -1,0 +1,236 @@
+/** Users list. Location: src/pages/admin-users/admin-users.styles.css */
+
+.au {
+	display: grid;
+	gap: var(--space-5);
+	max-width: var(--content-max);
+	margin-inline: auto;
+}
+
+/* ── Header ── */
+.au__header h1 {
+	margin: 0;
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-bold);
+	color: var(--text-1);
+}
+
+.au__header p {
+	margin: 0;
+	color: var(--text-2);
+}
+
+/* ── Buttons (page-scoped; accent only on the one primary action) ── */
+.au__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--touch-target);
+	padding-inline: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-medium);
+	cursor: pointer;
+	transition: background var(--transition);
+}
+
+.au__btn:hover:not(:disabled) {
+	background: var(--glass-bg-hover);
+}
+
+.au__btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.au__btn--primary {
+	border-color: transparent;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.au__btn--primary:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+/* ── Filters ── */
+.au__filters {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.au__filters select,
+.au__filters input {
+	width: 100%;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border: 1px solid var(--input-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+}
+
+@media (min-width: 640px) {
+	.au__filters {
+		grid-template-columns: 1fr 2fr;
+	}
+}
+
+/* ── List ── */
+.au__list {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.au__list.is-loading {
+	opacity: 0.6;
+}
+
+.au__row {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--glass-bg);
+}
+
+/* A change waiting for Confirm gets the accent outline: it is the one thing needing attention. */
+.au__row.is-pending {
+	border-color: var(--accent);
+}
+
+.au__avatar {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--radius-pill);
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: var(--fw-semibold);
+}
+
+.au__who {
+	display: grid;
+	min-width: 0;
+}
+
+.au__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	color: var(--text-1);
+	font-weight: var(--fw-semibold);
+	overflow-wrap: anywhere;
+}
+
+.au__you {
+	padding: 1px var(--space-2);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	color: var(--text-2);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-regular);
+}
+
+.au__sub {
+	color: var(--text-3);
+	font-size: var(--fs-xs);
+	overflow-wrap: anywhere;
+}
+
+.au__role {
+	grid-column: 1 / -1;
+	width: 100%;
+	min-height: var(--touch-target);
+	padding-inline: var(--space-3);
+	border: 1px solid var(--input-border);
+	border-radius: var(--radius-md);
+	background: var(--glass-bg);
+	color: var(--text-1);
+	font: inherit;
+	font-size: var(--fs-sm);
+}
+
+.au__role:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* ── Confirm bar ── */
+.au__confirm {
+	grid-column: 1 / -1;
+	display: grid;
+	gap: var(--space-3);
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--border);
+}
+
+.au__confirm p {
+	margin: 0;
+	color: var(--text-1);
+	font-size: var(--fs-sm);
+	line-height: var(--lh-base);
+}
+
+.au__confirm-actions {
+	display: flex;
+	gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+	.au__row {
+		grid-template-columns: auto 1fr 11rem;
+	}
+
+	.au__role {
+		grid-column: auto;
+	}
+
+	.au__confirm {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+}
+
+/* ── Notes (loading, empty, error) ── */
+.au__note {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-3);
+	margin: 0;
+	padding: var(--space-5) 0;
+	color: var(--text-2);
+}
+
+.au__note p {
+	margin: 0;
+}
+
+/* ── Pager ── */
+.au__pager {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	font-size: var(--fs-sm);
+	color: var(--text-2);
+}
+
+.au__pager[hidden] {
+	display: none;
+}
